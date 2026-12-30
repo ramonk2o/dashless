@@ -4,9 +4,18 @@ Steps 8 to 12. The person gave the OK of step 7.
 
 Start every command with the computer test's `Use:` line, when it gave one, except the push of step 11.
 
+## A site from an earlier version of dashless
+
+Only when `.github/workflows/publish.yml` is missing. Before step 8, bring what it lacks from `${CLAUDE_PLUGIN_ROOT}/shared/template/`, keeping any change the person approved in these files:
+- copy `.github/`, `scripts/check.mjs` and `docs/adr/0002-github-and-cloudflare.md`;
+- add to `.gitignore` and `wrangler.json` the lines the template has and the site doesn't;
+- in `CLAUDE.md`, replace the section "How to work here" with the template's.
+
+**Test:** `npm run check` passes.
+
 ## The person's own steps
 
-Accounts, passwords, sign-ins and the token are the person's. Each of these steps has a fixed tutorial:
+Accounts, passwords, sign-ins and the token are the person's. Run the step's test first: they may have done it before setup stopped. If it doesn't pass, use the step's fixed tutorial:
 
 1. Copy the tutorials: `mkdir -p .dashless/tutorials && cp "${CLAUDE_PLUGIN_ROOT}"/skills/setup/assets/tutorials/* .dashless/tutorials/`.
 2. Open the step's tutorial in the session's own browser or, without one, with `open <file>`.
@@ -41,14 +50,14 @@ git config --local --add credential.https://github.com.helper "!'$(command -v gh
 
 The email is the one GitHub gives each account to keep the real one private. If the folder already had commits or an `origin` that setup didn't create, ask the person what they are before going on.
 
-**The repository.** Its name is `name` from `wrangler.json`. If the account already has one with that name, choose another with the person. Create it empty, without README, license or `.gitignore`, and without sending anything:
+**The repository.** `<repository>` is the `name` in `wrangler.json`. If the account already has one with that name, use it when it's private and empty, left by a setup that stopped. Otherwise choose another name with the person, for the repository only. From here on, read `<account>/<repository>` from `git remote get-url origin`, since the two names may differ. Create it empty, without README, license or `.gitignore`, and without sending anything:
 
 ```
-gh repo create <account>/<name> --private
-git remote add origin https://github.com/<account>/<name>.git
+gh repo create <account>/<repository> --private
+git remote add origin https://github.com/<account>/<repository>.git
 ```
 
-**Test:** `gh repo view <account>/<name> --json isPrivate,isEmpty` says `true` for both, `git ls-remote origin` ends without an error and prints nothing, and `git config --local user.email` ends in `@users.noreply.github.com`.
+**Test:** `gh repo view <account>/<repository> --json isPrivate,isEmpty` says `true` for both, `git ls-remote origin` ends without an error and prints nothing, and `git config --local user.email` ends in `@users.noreply.github.com`.
 
 ## 9. Cloudflare and the address (`address`)
 
@@ -63,7 +72,7 @@ sh "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/address.sh" "https://<name>.<subd
 - `free`: go on.
 - `missing`: check the subdomain with the person. A new one can take a few minutes: try again.
 - `taken`: the account already has something with this name, and publishing would replace it. Choose another `name` with the person, change it in `wrangler.json` and test again.
-- `unknown`: solve the connection first.
+- `unknown`: with a new subdomain, wait a few minutes and try again. Otherwise the problem is the connection.
 
 The test doesn't see a Worker, Cloudflare's name for a site or program it hosts, that has no public address. So ask whether the **Workers & Pages** list is empty, and if not, whether it has this name.
 
@@ -79,11 +88,13 @@ gh secret set CLOUDFLARE_ACCOUNT_ID --body "<Account ID>"
 
 Open the tutorial `token.html` and, in the person's browser:
 - `https://dash.cloudflare.com/?to=/:account/api-tokens`
-- `https://github.com/<account>/<name>/settings/secrets/actions/new`
+- `https://github.com/<account>/<repository>/settings/secrets/actions/new`
 
 Explain first what the token is for, and that it goes from one page to the other without passing through the conversation.
 
 **Test:** `gh secret list` shows `CLOUDFLARE_API_TOKEN`. It proves only that something is stored under that name. The publication proves that it works.
+
+**To replace a token** that was lost or doesn't work: `gh secret delete CLOUDFLARE_API_TOKEN`, if it's stored, then this step again. Ask the person to delete the old one on Cloudflare, on the same page where they create the new one, because it keeps working until then.
 
 ## 11. The first publication (`live`)
 
@@ -100,7 +111,7 @@ If `git ls-remote origin` already shows `main`, the version was sent before: go 
    If it fails, find the cause and run it again. If dashless blocks it, the repository isn't empty: see what is there with the person.
 
 **Follow it.** `gh run list --branch main --limit 1` gives the run, which may take a minute to appear; `gh run watch <id> --exit-status` waits for it. If it fails, `gh run view <id> --log-failed` says where:
-- **At "Publish to Cloudflare", because of the token, its permission or the account:** repeat step 10 or the Account ID of step 9, then `gh run rerun <id> --failed`.
+- **At "Publish to Cloudflare", because of the token, its permission or the account:** replace the token (step 10) or store the Account ID again (step 9), then `gh run rerun <id> --failed`.
 - **At the check or anything else in the site:** nothing was published. Fix it on another branch, open a pull request, show the person what changes, and merge it with `gh pr merge --merge` after their OK. The merge starts a new run.
 
 **Test:** the run ended well, and the home page, the blog and each page in every language answer 200 at the public address and show their titles. A new address can take a few minutes. Then open the public address for the person.
@@ -110,7 +121,7 @@ If `git ls-remote origin` already shows `main`, the version was sent before: go 
 GitHub can refuse, for everyone, a change that goes straight to `main` or fails the check. In a private repository this depends on the account's plan. Try it:
 
 ```
-gh api --method PUT "repos/<account>/<name>/branches/main/protection" --input - <<'END'
+gh api --method PUT "repos/<account>/<repository>/branches/main/protection" --input - <<'END'
 {
   "required_status_checks": { "strict": false, "contexts": ["Check and publish"] },
   "enforce_admins": true,
@@ -122,6 +133,6 @@ END
 
 **Test:** the same address, read with `gh api`, shows `enforce_admins` as `true` and the check's name. Or the answer to the command above was 403 with GitHub asking for a paid plan. Any other error isn't an answer: find its cause.
 
-With the 403, say plainly what stays unprotected: dashless stops only what Claude does in Claude Code with the plugin on. Someone with access to the repository who changes `main` from a terminal, another program or GitHub's website puts that change live without this approval. A site that fails the check still isn't published. A paid GitHub plan would close this; making the repository public would too, but would show everyone its whole content. Don't recommend either.
+With the 403, say plainly what stays unprotected: dashless stops only what Claude does in Claude Code with the plugin on. Someone with access to the repository who changes `main` from a terminal, another program or GitHub's website puts that change live without this approval. The check still runs before publishing, unless that person changes the check itself. A paid GitHub plan would close this.
 
 Last, delete the tutorials: `rm -r .dashless/tutorials`.

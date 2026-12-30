@@ -16,8 +16,8 @@ This is a small static site with a blog, created and maintained through Claude w
 
 ## How to work here
 
-- While `url` in `site.config.json` is `https://example.com`, the site isn't connected to GitHub and Cloudflare and can't be published: say so, and that `/dashless:setup` connects it, instead of improvising a way.
-- Once connected, a change goes to its own branch and a pull request, a request to bring it into `main`. Merging it, on the owner's OK, publishes it: GitHub runs `npm run check -- --live` and sends the site to Cloudflare. A failed check leaves the live version as it was.
+- The site is online once `git ls-remote origin main` shows a version. Until then, push nothing: it's still being set up, and `/dashless:setup` continues that. Say so instead of improvising a way to publish.
+- Once it's online, a change goes to its own branch and a pull request, a request to bring it into `main`. Merging it, on the owner's OK, publishes it: GitHub runs `npm run check -- --live` and sends the site to Cloudflare. A failed check leaves the live version as it was.
 - `main` is what goes live. Nothing reaches it without the owner's explicit OK.
 - `npm run dev` opens the site on the computer, and `npx astro dev stop` closes it.
 - Run `npm run check` after every change. The change is done only when it passes.

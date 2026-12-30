@@ -53,7 +53,7 @@ Then look at the open folder, hidden files included:
 - `done` receives `files`, `texts` and `open` (steps 4 to 6), then `repository`, `address`, `token`, `live` and `protection` (steps 8 to 12), each when its test passes.
 - It never holds a password, key or token, nor what is installed on the computer: that is tested in every run. It isn't sent to GitHub.
 
-To continue, say in a sentence what is ready and what comes next. Then run step 3, which is never skipped, saying what it will install and asking first, and the steps that aren't in `done`, in order. Once `texts` is in `done`, the site's files count, not the answers: the person may have changed them since. With `open` in `done` and `repository` not, step 7 comes next, even in a new conversation. With `live` in `done`, the site is online: once the steps left are finished, repeat the test of step 11, so the person sees that it works.
+To continue, say in a sentence what is ready and what comes next. Then run step 3, which is never skipped, saying what it will install and asking first, and the steps that aren't in `done`, in order. Once `texts` is in `done`, the site's files count, not the answers: the person may have changed them since. With `open` in `done` and `repository` not, repeat step 6 and go on to step 7. With `live` in `done`, the site is online: once the steps left are finished, repeat the test of step 11, so the person sees that it works.
 
 ## 1. Ask about the site
 
@@ -159,24 +159,15 @@ Then ask whether to put it live now, saying what that involves:
 - a private repository, the site's folder on GitHub, which only they see;
 - a key that lets GitHub publish on Cloudflare, stored only on GitHub;
 - a free address ending in `workers.dev`, whose middle part they choose. A domain of their own isn't available in this version of dashless;
-- that they still see and approve the version before it's published.
+- that they still see and approve the version before it's published;
+- where their GitHub plan allows it, GitHub's own protection of `main`, the live version: from then on, nobody changes it without passing the check, not even them.
 
-Without an explicit OK, stop here: the site stays on the computer, and `/dashless:setup` in this folder continues from this point.
+Wait for an explicit OK, given after hearing this: having asked for the site to go live isn't it. Without one, stop here: the site stays on the computer, and `/dashless:setup` in this folder continues from this point.
 
 ## 8 to 12. Put it live
 
-A site without `.github/workflows/publish.yml` came from an earlier version of this plugin. Copy `.github/`, `.gitignore` and the check from `${CLAUDE_PLUGIN_ROOT}/shared/template/` to the same places, and bring to `wrangler.json`, `CLAUDE.md` and `docs/adr/` what the template's have and the site's lack, keeping the site's name and sentence. If the person approved a change in one of these files, keep it. Then run `npm run check`.
-
-Read `${CLAUDE_SKILL_DIR}/references/live.md` and follow it, in order:
-
-| Step | In `done` |
-|---|---|
-| 8. GitHub and the online repository | `repository` |
-| 9. Cloudflare and the address | `address` |
-| 10. The token | `token` |
-| 11. The first publication | `live` |
-| 12. Protection of main | `protection` |
+Read `references/live.md` and follow it: GitHub, Cloudflare and the address, the token, the first publication and the protection of `main`.
 
 ## 13. Finish
 
-Tell the person the public address, what protects the live version and what doesn't (step 12), and how it changes from now on: they ask Claude, see the result, and it goes live only after their OK.
+Read the protection again, as in the test of step 12. Then tell the person the public address, what protects the live version and what doesn't, and how it changes from now on: they ask Claude, see the result, and it goes live only after their OK.
