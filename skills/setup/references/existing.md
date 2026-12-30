@@ -18,13 +18,13 @@ Then step 3 of SKILL.md, for the programs.
 
 - **It shows a version:** the site is online. Run `git fetch origin`. The number that counts from here on is the live version's: `git show origin/main:.dashless/format.json`. If it's higher than the plugin's, stop as in 1. If it's higher than the folder's, the folder is only behind: say so and, on the person's OK and with nothing uncommitted, bring the live version in, with `git pull --ff-only` on `main` or `git merge origin/main` on another branch.
 - **It prints nothing, or there is no history or no `origin`:** the site was never published.
-- **It fails:** nobody can tell. Look at the connection and at who is signed in (`references/live.md`, step 8, "The account" and "Git in this folder", without `git init`). If it still fails, make the report, say what you couldn't see, and change nothing.
+- **It fails:** nobody can tell. Look at the connection and at who is signed in (`live.md`, step 8, "The account" and "Git in this folder", without `git init`). If it still fails, make the report, say what you couldn't see, and change nothing.
 
 ## 3. What to do
 
 - **An update or a new language that stopped halfway:** a branch `update-format` or `add-<language>` that isn't in `main` yet. Say so and go on with it, in its own reference.
-- **The number is lower than the plugin's:** read `references/update.md`. A language comes after it, once the update is approved.
-- **The person asked for a language:** read `references/language.md`.
+- **The number is lower than the plugin's:** read `update.md`. A language comes after it, once the update is approved.
+- **The person asked for a language:** read `language.md`.
 - **Otherwise:** the report.
 
 ## The report
@@ -51,7 +51,7 @@ Every change is made on a branch, a separate copy of the work, so the way back i
    git -c user.name=dashless -c user.email=dashless@localhost commit -m "The site before the change"
    ```
 
-   Tell the person that it stays on this computer. While the site isn't online and `git config user.email` is empty, every commit takes the same two `-c`. For a site online, set the identity as in `references/live.md`, step 8, "Git in this folder", without `git init`.
+   Tell the person that it stays on this computer. While the site isn't online and `git config user.email` is empty, every commit takes the same two `-c`. For a site online, set the identity as in `live.md`, step 8, "Git in this folder", without `git init`.
 3. **The branch,** remembering which one the person was on: `git switch --no-track -c <branch> origin/main`, or from `main` when the site was never published. If it already exists and `git merge-base --is-ancestor <branch> <origin/main or main>` succeeds, its work is already in or never started: delete it with `git branch -d` and create it again. Otherwise continue on it, and once the interrupted step is saved, merge `origin/main` into it.
 
 ## The approval
@@ -67,7 +67,7 @@ Every change is made on a branch, a separate copy of the work, so the way back i
 
    The check may take a minute to appear. If it fails, fix it on the branch.
 3. Ask whether to approve, saying that it goes live at once when the site is online. Wait for an explicit OK given after seeing the changes.
-4. **On the OK, online:** `gh pr merge <branch> --merge --delete-branch`, then `git switch main` and `git pull --ff-only`. Follow the publication and run its test as in `references/live.md`, step 11, "Follow it". To go back later: `git revert -m 1 <merge commit>`, on a branch, by this same way.
+4. **On the OK, online:** `gh pr merge <branch> --merge --delete-branch`, then `git switch main` and `git pull --ff-only`. Follow the publication and run its test as in `live.md`, step 11, "Follow it". To go back later: `git revert -m 1 <merge commit>`, on a branch, by this same way.
    **On the OK, never published:** `git switch main`, `git merge --no-ff <branch>` and `git branch -d <branch>`. Say that the site is still only on this computer.
 5. **On a no:** `main` stays as it was. Close the pull request (`gh pr close <branch>`) and keep the branch: running setup again continues from it. Delete it only if the person asks.
 

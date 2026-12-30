@@ -7,7 +7,7 @@ Changing the main language isn't offered, nor is reordering `languages`: every a
 1. **Ask** which language, and how it addresses the reader (`tu` or `você`, `tú` or `usted`) when it has more than one way. Show the addresses it gives, for the home page, a page and the blog. Say what will be translated: the menu, the buttons and every page. Posts stay in the languages they have, so the blog starts empty in the new one, unless the person asks for some of them too.
 
    If a page's address is the language's own code, such as `/it/`, use a longer code (`it-it`): the page's address doesn't change.
-2. **The addresses of now.** Prepare the branch `add-<language>` (`references/existing.md`, On a branch), then, before changing a file, `npm ci`, `npm run check` and:
+2. **The addresses of now.** Prepare the branch `add-<language>` (`existing.md`, On a branch), then, before changing a file, `npm ci`, `npm run check` and:
 
    ```
    list() { find dist -type f ! -path 'dist/_astro/*' | sort; }
@@ -28,6 +28,6 @@ Changing the main language isn't offered, nor is reordering `languages`: every a
    ```
 
    `git diff --stat` shows no change to a text that already existed, besides the two in `docs/`. Commit with `git add -A` and `git commit -m "Add <language>"`.
-5. **The approval** (`references/existing.md`). Show each new page, and that the language switch now appears. Offer the text for the person, or someone who speaks the language, to read before the OK.
+5. **The approval** (`existing.md`). Show each new page, and that the language switch now appears. Offer the text for the person, or someone who speaks the language, to read before the OK.
 
 **Test:** the check passes, no address was lost, and every page of the new language answers 200 with its title.
