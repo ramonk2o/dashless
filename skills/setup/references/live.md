@@ -6,8 +6,8 @@ Start every command with the computer test's `Use:` line, when it gave one, exce
 
 ## A site from an earlier version of dashless
 
-Only when `.github/workflows/publish.yml` is missing. Before step 8, bring what it lacks from `${CLAUDE_PLUGIN_ROOT}/shared/template/`, keeping any change the person approved in these files:
-- copy `.github/`, `scripts/check.mjs` and `docs/adr/0002-github-and-cloudflare.md`;
+Only when `.github/workflows/publish.yml` is missing. Before step 8, bring what it lacks from `${CLAUDE_PLUGIN_ROOT}/shared/template/`. A change the person approved in the check or in `CLAUDE.md` has its reason in `docs/adr/`: keep it. If one of these files has something else that isn't the template's, ask before replacing it.
+- copy `.github/`, the check (`check.mjs`) and `docs/adr/0002-github-and-cloudflare.md`;
 - add to `.gitignore` and `wrangler.json` the lines the template has and the site doesn't;
 - in `CLAUDE.md`, replace the section "How to work here" with the template's.
 
@@ -108,7 +108,7 @@ If `git ls-remote origin` already shows `main`, the version was sent before: go 
    git push -u origin main
    ```
 
-   If it fails, find the cause and run it again. If dashless blocks it, the repository isn't empty: see what is there with the person.
+   If it fails, find the cause and run it again. If dashless blocks it, the repository isn't empty or didn't answer. Run `git ls-remote origin`: if it fails, fix the sign-in or the connection and push again; if it lists something, see what is there with the person.
 
 **Follow it.** `gh run list --branch main --limit 1` gives the run, which may take a minute to appear; `gh run watch <id> --exit-status` waits for it. If it fails, `gh run view <id> --log-failed` says where:
 - **At "Publish to Cloudflare", because of the token, its permission or the account:** replace the token (step 10) or store the Account ID again (step 9), then `gh run rerun <id> --failed`.
