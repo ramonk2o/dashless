@@ -11,11 +11,12 @@ This is a small static site with a blog, created and maintained through Claude w
 | Astro | Turns the Markdown texts into static pages |
 | Tailwind CSS | The look, from the values in `src/layouts/theme.css` |
 | TypeScript | Finds mistakes in the site's code |
-| GitHub, with GitHub Actions | Keeps every version, checks the site and publishes it |
-| Cloudflare, with Wrangler | Hosts the site |
+| GitHub, with GitHub Actions | Once connected, keeps every version, checks the site and publishes it |
+| Cloudflare, with Wrangler | Once connected, hosts the site |
 
 ## How to work here
 
+- The site can be published only after it's connected to GitHub and Cloudflare. While `url` in `site.config.json` is `https://example.com`, it isn't: say so instead of improvising a way to publish.
 - `main` is what goes live. Nothing reaches it without the owner's explicit OK.
 - `npm run dev` opens the site on the computer, and `npx astro dev stop` closes it.
 - Run `npm run check` after every change. The change is done only when it passes.

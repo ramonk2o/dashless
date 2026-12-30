@@ -40,9 +40,10 @@ else
   bad Git old "doesn't run: $git"
 fi
 
-# The first Node.js that works, then the places where Homebrew keeps version 26 beside a newer one.
+# The first Node.js that fits: the session's own, the official installer's, or version 26 kept by Homebrew
+# beside a newer one. 26 is what references/install.md installs, so it changes there and here together.
 problem=
-for node in "$(command -v node)" /opt/homebrew/opt/node@26/bin/node /usr/local/opt/node@26/bin/node; do
+for node in "$(command -v node)" /usr/local/bin/node /opt/homebrew/opt/node@26/bin/node /usr/local/opt/node@26/bin/node; do
   [ -x "$node" ] || continue
   version=$("$node" --version 2>/dev/null | sed 's/^v//')
   if [ -z "$version" ]; then

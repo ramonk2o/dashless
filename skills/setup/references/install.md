@@ -29,7 +29,9 @@ grep " $file\$" SHASUMS256.txt | shasum -a 256 -c - && open "$file"
 )
 ```
 
-The last command opens the installer only if the file arrived intact. The person follows its window and types the password there.
+The last command opens the installer only if the file arrived intact.
+
+If the test still says `old` after an install that worked, this session's path reaches the old version first. Run the test with the new version's folder first in the path, and start every later command the same way. With a version manager, also make 26 its default, so the next session finds it.
 
 ## GitHub CLI
 

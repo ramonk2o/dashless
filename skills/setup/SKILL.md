@@ -73,7 +73,7 @@ Run the computer test, which changes nothing:
 sh "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/computer.sh"
 ```
 
-It prints `ok`, `old` or `missing` for each program, with its location. If it says this isn't a Mac, say that setup works only on a Mac for now, and stop.
+If it says this isn't a Mac, say that setup works only on a Mac for now, and stop.
 
 Then show in one message:
 - the answers, as you understood them, with the address of each page in each language;
@@ -123,7 +123,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/shared/site-format.md`, Languages and addresses, "
 - **`wrangler.json`:** `name`, the site's name in lowercase letters, numbers and hyphens.
 - **`src/i18n/`:** one file per language, with everything translated and the menu leading to the pages that exist.
 - **`src/content/pages/`:** the home page and each first page, in every language. The folder takes the page's name in the main language; the other languages give theirs in `address`. Delete a sample page the person didn't ask for.
-- **`src/content/posts/welcome/`:** delete it. The blog starts empty.
+- **`src/content/posts/welcome/`:** delete it.
 - **`CLAUDE.md`:** the name and the sentence at the top. Keep the rest.
 - **`docs/site.md` and `docs/writing-guide.md`:** fill in every section in the person's language, headings included, because they're for the person to read and correct.
 
@@ -139,9 +139,9 @@ grep -rnE "Site name|One sentence about the site|One or two sentences that say|S
 
 ## 6. Open the site (`open`)
 
-1. `npm ci`, which installs the site's own programs inside the folder.
+1. `npm ci`.
 2. `npm run check`. Fix what it names and run it again until it passes. That `url` is still the template's is expected; nothing else may be listed.
-3. `npm run dev`, which prints the local address. Request the home page, the blog and each page in every language: each one answers 200 and shows its title.
+3. `npm run dev`. Request the home page, the blog and each page in every language: each one answers 200 and shows its title.
 4. Open the home page for the person, in the session's own browser or, without one, with `open <address>`.
 
 **Test:** the check passes and every address answers as above.
@@ -149,7 +149,7 @@ grep -rnE "Site name|One sentence about the site|One or two sentences that say|S
 ## 7. Finish
 
 Tell the person:
-- that the site is ready on this computer, at which address, and that nobody else can see it yet;
+- that the site is ready on this computer, at which address, and that nobody else can see it: putting it live isn't available in this version of dashless;
 - its pages, in each language, and what is missing from the texts;
 - where their choices are written: `docs/site.md` and `docs/writing-guide.md`;
 - that they can ask for changes to the texts now. Leave the site open while they look, and close it with `npx astro dev stop` when they finish.
