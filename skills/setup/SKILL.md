@@ -1,12 +1,12 @@
 ---
 name: setup
-description: Creates your website on this Mac and puts it live, step by step, or continues a setup that stopped.
+description: Creates your website on this Mac and puts it live, step by step, or continues a setup that stopped. In a site that already exists, checks it, updates its format and adds languages.
 disable-model-invocation: true
 ---
 
 # Setup
 
-Takes an empty folder to a small website with a blog, first on this Mac, then live at a free Cloudflare address, published from the person's own GitHub account.
+Takes an empty folder to a small website with a blog, first on this Mac, then live at a free Cloudflare address, published from the person's own GitHub account. In a site that already exists, it checks the site, updates its format or adds a language.
 
 The person may not be an engineer. Answer in their language, in plain words, explain each technical term the first time it comes up, and do everything you can yourself. Passwords, keys and tokens are typed only by the person, in the window or page that needs them: never ask for one or pass it in a command.
 
@@ -26,8 +26,8 @@ Then look at the open folder, hidden files included:
 
 | It has | Do |
 |---|---|
-| `.dashless/setup.json` | Continue (Progress, below) |
-| `.dashless/` without `setup.json` | The folder already has a site. Say so and stop: setup only creates new ones |
+| `.dashless/setup.json` without `protection` in `done` | Setup hasn't finished. Continue (Progress, below) |
+| `.dashless/`, otherwise | The folder already has a site. Read `references/existing.md` and follow it instead of the steps below |
 | Nothing, or only hidden files | Start at step 1 |
 | Anything else | Touch nothing. Ask the person to open a new, empty folder in Claude and run `/dashless:setup` there |
 
@@ -53,7 +53,9 @@ Then look at the open folder, hidden files included:
 - `done` receives `files`, `texts` and `open` (steps 4 to 6), then `repository`, `address`, `token`, `live` and `protection` (steps 8 to 12), each when its test passes.
 - It never holds a password, key or token, nor what is installed on the computer: that is tested in every run. It isn't sent to GitHub.
 
-To continue, say in a sentence what is ready and what comes next. Then run step 3, which is never skipped, saying what it will install and asking first, and the steps that aren't in `done`, in order. Once `texts` is in `done`, the site's files count, not the answers: the person may have changed them since. With `open` in `done` and `repository` not, repeat step 6 and go on to step 7. With `live` in `done`, the site is online: once the steps left are finished, repeat the test of step 11, so the person sees that it works.
+To continue, with `files` in `done`, first compare the format's number as in `references/existing.md`, 1: a site with a lower number is updated (`references/existing.md`, from 2) before the steps left, and one with a higher number stops there.
+
+Then say in a sentence what is ready and what comes next. Run step 3, which is never skipped, saying what it will install and asking first, and the steps that aren't in `done`, in order. Once `texts` is in `done`, the site's files count, not the answers: the person may have changed them since. With `open` in `done` and `repository` not, repeat step 6 and go on to step 7. With `live` in `done`, the site is online: once the steps left are finished, repeat the test of step 11, so the person sees that it works.
 
 ## 1. Ask about the site
 
