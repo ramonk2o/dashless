@@ -14,6 +14,6 @@ The site's number is lower than the plugin's. The update goes one number at a ti
    4. Look at every exception recorded in `docs/adr/`: it's still in place, in `check.mjs` too. If the new format doesn't allow one, the person decides.
    5. Set the number in `.dashless/format.json` to `<n>`, then `npm ci` and `npm run check`.
    6. When the check passes: `git add -A` and `git commit -m "Update the site to format <n>"`.
-5. **The approval** (`existing.md`). Besides what changed, say what was kept of theirs. On a no, say that the site keeps working as it is, and that dashless will offer the update again.
+5. **The approval** (`existing.md`). Besides what changed, say what was kept of theirs. On a no, say that the site keeps working as it is, and that dashless will offer the update again. A setup that hasn't finished stops there, because the steps left are for the plugin's format: say that going live waits for the update.
 
 **Test:** `.dashless/format.json` has the plugin's number, the check passes, and `node "$F" compare` lists only the approved exceptions.

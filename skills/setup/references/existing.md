@@ -14,18 +14,18 @@ Then step 3 of SKILL.md, for the programs.
 
 ## 2. Where the site is
 
-`git rev-parse --show-toplevel` must be this folder. If it fails or is another folder, the site has no history of its own. Then `git ls-remote origin main`:
+`git rev-parse --show-toplevel` must be this folder. If it fails or is another folder, the site has no history of its own and was never published: go to 3. Otherwise, `git ls-remote origin main`:
 
 - **It shows a version:** the site is online. Run `git fetch origin`. The number that counts from here on is the live version's: `git show origin/main:.dashless/format.json`. If it's higher than the plugin's, stop as in 1. If it's higher than the folder's, the folder is only behind: say so and, on the person's OK and with nothing uncommitted, bring the live version in, with `git pull --ff-only` on `main` or `git merge origin/main` on another branch.
-- **It prints nothing, or there is no history or no `origin`:** the site was never published.
+- **It prints nothing, or there is no `origin`:** the site was never published. The number that counts is `main`'s, when it has a commit: `git show main:.dashless/format.json`.
 - **It fails:** nobody can tell. Look at the connection and at who is signed in (`live.md`, step 8, "The account" and "Git in this folder", without `git init`). If it still fails, make the report, say what you couldn't see, and change nothing.
 
 ## 3. What to do
 
-- **An update or a new language that stopped halfway:** a branch `update-format` or `add-<language>` that isn't in `main` yet. Say what it holds: a change half made, or one that is ready and wasn't approved. An unfinished update goes on in `update.md`. For one that is ready, or a language other than the one asked for, the person chooses: go on with it, leave it for later or delete it.
+- **An update or a new language that stopped halfway:** a branch `update-format` or `add-<language>` that isn't in `main` yet, or that is open now with changes not saved. Say what it holds: a change half made, or one that is ready and wasn't approved. An unfinished update goes on in `update.md`. For one that is ready, or a language other than the one asked for, the person chooses: go on with it, leave it for later or delete it.
 - **The number is lower than the plugin's:** read `update.md`. A language comes after it, once the update is approved.
 - **The person asked for a language:** read `language.md`.
-- **Otherwise:** the report.
+- **Otherwise:** the report or, when setup hasn't finished, back to SKILL.md, Progress, which is also where the changes above lead then.
 
 ## The report
 
@@ -44,15 +44,17 @@ If the site was never published, offer to put it live. On a yes, write `.dashles
 
 Every change is made on a branch, a separate copy of the work, so the way back is always there. First:
 
-1. **Work not saved** (`git status --short`), except what an interrupted step of this same branch left. Show the person what it is. They choose: save it on a branch of its own, with a commit, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
-2. **A site with no history of its own, or no commit yet:** `git init -b main`, `git add -A`, read `git status --short` for anything that isn't the site's or holds a password or key, and save it as it is:
+1. **Work not saved** (`git status --short`), except what an interrupted step left on this same branch.
+   - **Online:** show the person what it is. They choose: save it on a branch of its own, with a commit, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
+   - **Never published:** it's part of the site as they have it, so it's saved on `main`. Without a history of its own, `git init -b main` first. Then `git add -A`, read `git status --short` for anything that isn't the site's or holds a password or key, and:
 
-   ```
-   git -c user.name=dashless -c user.email=dashless@localhost commit -m "The site before the change"
-   ```
+     ```
+     git -c user.name=dashless -c user.email=dashless@localhost commit -m "The site before the change"
+     ```
 
-   Tell the person that it stays on this computer. While the site isn't online and `git config user.email` is empty, every commit takes the same two `-c`. For a site online, set the identity as in `live.md`, step 8, "Git in this folder", without `git init`.
-3. **The branch,** remembering which one the person was on: `git switch --no-track -c <branch> origin/main`, or from `main` when the site was never published. If it already exists and `git merge-base --is-ancestor <branch> <origin/main or main>` succeeds, its work is already in or never started: delete it with `git branch -d` and create it again. Otherwise continue on it, and once the interrupted step is saved, merge `origin/main` into it.
+     Tell the person that it stays on this computer.
+2. **Who signs the commits,** when `git config user.email` is empty: for a site online, set it as in `live.md`, step 8, "Git in this folder", without `git init`; for one never published, every commit and merge takes the same two `-c`.
+3. **The branch,** remembering which one the person was on: `git switch --no-track -c <branch> origin/main`, or from `main` when the site was never published. If it already exists, continue on it, and once the interrupted step is saved, merge `origin/main`, or `main`, into it. Only when nothing on it is unsaved and `git merge-base --is-ancestor <branch> <origin/main or main>` succeeds is there nothing to continue: switch to `main`, delete it with `git branch -d` and create it again.
 
 ## The approval
 
@@ -67,8 +69,9 @@ Every change is made on a branch, a separate copy of the work, so the way back i
 
    The check may take a minute to appear. If it fails, fix it on the branch.
 3. Ask whether to approve, saying that it goes live at once when the site is online. Wait for an explicit OK given after seeing the changes.
-4. **On the OK, online:** `gh pr merge <branch> --merge --delete-branch`, then `git switch main` and `git pull --ff-only`. Follow the publication and run its test as in `live.md`, step 11, "Follow it". To go back later: `git revert -m 1 <merge commit>`, on a branch, by this same way.
+4. **On the OK, online:** `gh pr merge <branch> --merge --delete-branch`, then `git switch main` and `git pull --ff-only`. Follow the publication and run its test as in `live.md`, step 11, "Follow it".
    **On the OK, never published:** `git switch main`, `git merge --no-ff <branch>` and `git branch -d <branch>`. Say that the site is still only on this computer.
+   **To go back later,** in both: `git revert -m 1 <merge commit>`, on a branch, by this same way.
 5. **On a no:** `main` stays as it was. Close the pull request (`gh pr close <branch>`) and keep the branch: running setup again continues from it. Delete it only if the person asks.
 
 Last, `npx astro dev stop` and go back to the branch the person was on, with `npm ci` if `package-lock.json` differs there. If that branch has work waiting, tell them it still lacks this change, and offer to bring `main` into it.

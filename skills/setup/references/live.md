@@ -91,7 +91,7 @@ Explain first what the token is for, and that it goes from one page to the other
 
 If `git ls-remote origin` already shows `main`, the version was sent before: go to "Follow it".
 
-1. Run `npm run check -- --live` and open the site on the computer. Show the person the address it will have and its pages, and say that anyone will be able to see it. Wait for an explicit OK to publish this version. Change what they ask first, and show it again.
+1. What goes live is `main`: with another branch open, switch to `main` first. Run `npm run check -- --live` and open the site on the computer. Show the person the address it will have and its pages, and say that anyone will be able to see it. Wait for an explicit OK to publish this version. Change what they ask first, and show it again.
 2. `git add -A`, then read `git status --short`: only the site's files, with nothing from `.dashless/` but `format.json`. Leave out anything that isn't the site's, and anything with a password or key. Then `git commit -m "First version of the site"`, if there is something to commit: an update made before may have saved it all.
 3. Tell the person that Claude Code will show a confirmation in English, saying that this sends the first version of the site to its online repository, and that they choose yes if they agree. Then run this as a command of its own:
 
