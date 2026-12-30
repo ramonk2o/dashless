@@ -19,7 +19,7 @@ Other skills or plugins that write skills or manage these files don't apply in t
 - **Documents:** English.
 - **Principles:** `docs/principles.md`. Every change is checked against them.
 - **Skills stand alone:** no: content several skills use lives in the plugin's `shared/` folder, and each release ships one zip of the whole plugin.
-- **Validate:** sensei's check script on every change (it runs `claude plugin validate` on the last commit); `--release` at release, which adds `--profile directory`.
+- **Validate:** sensei's check script on every change (it runs `claude plugin validate` on the last commit); `--release` at release, which adds `--profile directory`. A change in `hooks/` also runs `python3 tests/block_main_push.py`.
 - **Commits:** author `Ramon K. <contato@ramonk.com>`; no trailers.
 - **Integration:** pull requests: push the branch, open the pull request and merge it with a merge commit, each on the maintainer's OK.
 - **Backlog:** GitHub issues

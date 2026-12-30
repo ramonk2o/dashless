@@ -1,0 +1,17 @@
+{
+  "description": "In a dashless site, stops Claude from pushing straight to main, the live version.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh \"${CLAUDE_PLUGIN_ROOT}/hooks/block-main-push.sh\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
