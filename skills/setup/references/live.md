@@ -4,15 +4,6 @@ Steps 8 to 12. The person gave the OK of step 7.
 
 Start every command with the computer test's `Use:` line, when it gave one, except the push of step 11.
 
-## A site from an earlier version of dashless
-
-Only when `.github/workflows/publish.yml` is missing. Before step 8, bring what it lacks from `${CLAUDE_PLUGIN_ROOT}/shared/template/`. A change the person approved in the check or in `CLAUDE.md` has its reason in `docs/adr/`: keep it. If one of these files has something else that isn't the template's, ask before replacing it.
-- copy `.github/`, the check (`check.mjs`) and `docs/adr/0002-github-and-cloudflare.md`;
-- add to `.gitignore` and `wrangler.json` the lines the template has and the site doesn't;
-- in `CLAUDE.md`, replace the section "How to work here" with the template's.
-
-**Test:** `npm run check` passes.
-
 ## The person's own steps
 
 Accounts, passwords, sign-ins and the token are the person's. Run the step's test first: they may have done it before setup stopped. If it doesn't pass, use the step's fixed tutorial:
@@ -48,7 +39,7 @@ git config --local --replace-all credential.https://github.com.helper ''
 git config --local --add credential.https://github.com.helper "!'$(command -v gh)' auth git-credential"
 ```
 
-The email is the one GitHub gives each account to keep the real one private. If the folder already had commits or an `origin` that setup didn't create, ask the person what they are before going on.
+The email is the one GitHub gives each account to keep the real one private. If the folder already had an `origin` that setup didn't create, or commits that don't start from one of its own (`The site before the change`), ask the person what they are before going on.
 
 **The repository.** `<repository>` is the `name` in `wrangler.json`. If the account already has one with that name, use it when it's private and empty, left by a setup that stopped. Otherwise choose another name with the person, for the repository only. From here on, read `<account>/<repository>` from `git remote get-url origin`, since the two names may differ. Create it empty, without README, license or `.gitignore`, and without sending anything:
 
@@ -100,8 +91,8 @@ Explain first what the token is for, and that it goes from one page to the other
 
 If `git ls-remote origin` already shows `main`, the version was sent before: go to "Follow it".
 
-1. Run `npm run check -- --live` and open the site on the computer. Show the person the address it will have and its pages, and say that anyone will be able to see it. Wait for an explicit OK to publish this version. Change what they ask first, and show it again.
-2. `git add -A`, then read `git status --short`: only the site's files, with nothing from `.dashless/` but `format.json`. Leave out anything that isn't the site's, and anything with a password or key. Then `git commit -m "First version of the site"`.
+1. What goes live is `main`: with another branch open, switch to `main` first. Run `npm run check -- --live` and open the site on the computer. Show the person the address it will have and its pages, and say that anyone will be able to see it. Wait for an explicit OK to publish this version. Change what they ask first, and show it again.
+2. `git add -A`, then read `git status --short`: only the site's files, with nothing from `.dashless/` but `format.json`. Leave out anything that isn't the site's, and anything with a password or key. Then `git commit -m "First version of the site"`, if there is something to commit: an update made before may have saved it all.
 3. Tell the person that Claude Code will show a confirmation in English, saying that this sends the first version of the site to its online repository, and that they choose yes if they agree. Then run this as a command of its own:
 
    ```

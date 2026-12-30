@@ -4,14 +4,13 @@ A Claude Code plugin that lets someone who isn't an engineer create and maintain
 
 It's meant for small sites that must be light, fast, cheap and easy to maintain. It leaves out sites that need a CMS, a database or a back-end.
 
-> **Status:** in development, with no version released yet. `setup` creates a site and puts it live, at a free Cloudflare address.
+> **Status:** in development, with no version released yet. `setup` creates a site and puts it live, at a free Cloudflare address, and keeps it up to date.
 
 ## Skills
 
 | Skill | What it does | State |
 |---|---|---|
-| `setup` | Prepares the Mac, asks about the site, creates it on the computer and, after your OK, puts it live from your own GitHub and Cloudflare accounts. Only its command starts it: `/dashless:setup`, in an empty folder | Ready |
-| `setup`, next | Keeps the site's format up to date and adds languages | Planned |
+| `setup` | Prepares the Mac, asks about the site, creates it on the computer and, after your OK, puts it live from your own GitHub and Cloudflare accounts. In a site that already exists, it reports what is out of place, updates the site's format and adds translation languages, always on a separate copy that you approve. Only its command starts it: `/dashless:setup`, in an empty folder or in a site's | Ready |
 | `blog` | Creates, edits and reviews posts | Planned |
 | `site` | Creates and changes pages, navigation and visual identity | Planned |
 | `publish` | Shows what will go live, asks for approval and publishes it | Planned |

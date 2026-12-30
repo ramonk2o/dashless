@@ -20,6 +20,7 @@ This is a small static site with a blog, created and maintained through Claude w
 - Once it's online, a change goes to its own branch and a pull request, a request to bring it into `main`. Merging it, on the owner's OK, publishes it: GitHub runs `npm run check -- --live` and sends the site to Cloudflare. A failed check leaves the live version as it was.
 - `main` is what goes live. Nothing reaches it without the owner's explicit OK.
 - `npm run dev` opens the site on the computer, and `npx astro dev stop` closes it.
+- To check the whole site, update its format or add a language, the owner runs `/dashless:setup` in this folder.
 - Run `npm run check` after every change. The change is done only when it passes.
 - Keys, tokens and passwords never go in this folder.
 
