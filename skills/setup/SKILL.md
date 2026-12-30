@@ -1,0 +1,155 @@
+---
+name: setup
+description: Creates your website on this Mac, step by step, or continues a setup that stopped.
+disable-model-invocation: true
+---
+
+# Setup
+
+Takes an empty folder to a small website with a blog that opens on this Mac and passes its check. It doesn't publish: the site stays on the computer, and no account is touched.
+
+The person may not be an engineer. Answer in their language, in plain words, explain each technical term the first time it comes up, and do everything you can yourself. A password is typed only by the person, in the window macOS opens: never ask for one or pass it in a command.
+
+A step is done when its test passes, not when a command ends or the person says so. When a test fails, find the cause and fix it before the next step.
+
+## Where to start
+
+Look at the open folder, hidden files included:
+
+| It has | Do |
+|---|---|
+| `.dashless/setup.json` | Continue (Progress, below) |
+| `.dashless/` without `setup.json` | The folder already has a site. Say so and stop: setup only creates new ones |
+| Nothing, or only hidden files | Start at step 1 |
+| Anything else | Touch nothing. Ask the person to open a new, empty folder in Claude and run `/dashless:setup` there |
+
+## Progress
+
+`.dashless/setup.json` lets setup stop at any point and continue later:
+
+```json
+{
+  "answers": {
+    "languages": ["en"],
+    "name": "",
+    "purpose": "",
+    "pages": [{ "name": "", "about": "" }],
+    "contact": { "email": "", "whatsapp": "" },
+    "tone": ""
+  },
+  "done": []
+}
+```
+
+- It's written as soon as the person gives the OK of step 2, so the file existing means the answers are approved.
+- `done` receives `files`, `texts` and `open` (steps 4 to 6), each when its test passes.
+- It never holds a password, key or token, nor what is installed on the computer: that is tested in every run.
+
+To continue, say in a sentence what is ready and what comes next. Then run step 3, which is never skipped, saying what it will install and asking first, and the steps that aren't in `done`, in order. Once `texts` is in `done`, the site's files count, not the answers: the person may have changed them since. With every step in `done`, repeat step 6, so the person sees that the site still works.
+
+## 1. Ask about the site
+
+Skip what the person already said. First the languages, on their own:
+- the main language, then the languages it will be translated into, if any.
+
+Read `${CLAUDE_PLUGIN_ROOT}/shared/site-format.md`, then show the addresses the answer gives, for the home page, a page, the blog and a post in each language, with `your-site` in place of the domain. Say that changing the main language later changes the site's addresses, so links and search results that point to them stop working.
+
+Then, in one message:
+- the site's name;
+- what it's for, and for whom;
+- the first pages, besides the home page and the blog, and what each one should say;
+- the contact it shows: an email, a WhatsApp number with country code, both or none;
+- the tone of voice, with two or three short examples to choose from, which also settle how it addresses the reader (`tu` or `você`, `tú` or `usted`).
+
+Ask again for what the site can't do without: its name, the number or address of a chosen contact, and at least one fact for each page.
+
+The look starts neutral and can change later.
+
+## 2. Show the plan and wait for the OK
+
+Run the computer test, which changes nothing:
+
+```
+sh "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/computer.sh"
+```
+
+It prints `ok`, `old` or `missing` for each program, with its location. If it says this isn't a Mac, say that setup works only on a Mac for now, and stop.
+
+Then show in one message:
+- the answers, as you understood them, with the address of each page in each language;
+- the stack, the set of programs and services behind the site, one line each with what it's for:
+
+| Piece | What it's for |
+|---|---|
+| Astro | Turns the texts into the site's pages |
+| Tailwind CSS | The look: colors, fonts and spacing |
+| TypeScript | Finds mistakes in the site's code |
+| Node.js | Runs these programs on the computer |
+| Git | Will keep the history of every change, once the site is on GitHub |
+| GitHub, with GitHub CLI and GitHub Actions | Will keep a copy of the site online, check it and publish it. GitHub CLI is the program that talks to it |
+| Cloudflare, with Wrangler | Will host the site. Wrangler is the program that talks to it |
+
+- which programs are already installed and will be skipped, and which will be installed or updated, saying that macOS may ask for the Mac's password. An update applies to everything on the computer that uses the program;
+- the folder where the site will be created, and that nothing goes live and no account is touched.
+
+Before an explicit OK, create and install nothing, not even `.dashless/`. A reply that changes something isn't the OK: show what changed and ask again. On the OK, write `.dashless/setup.json`.
+
+## 3. Prepare the Mac
+
+Run the computer test again. When every line says `ok`, go on. Otherwise read `references/install.md` and install what is `old` or `missing`, one program at a time. If the person hasn't approved installing it in this conversation, ask first.
+
+**Test:** the computer test ends with `Everything is ready`. A `Use:` line gives the start for every later command, because some program is outside this session's path.
+
+## 4. Copy the site (`files`)
+
+In the project's folder:
+
+```
+cp -R "${CLAUDE_PLUGIN_ROOT}/shared/template/." .
+```
+
+If a previous run stopped here, copy again: nothing in the site has been changed yet.
+
+**Test:** this prints nothing.
+
+```
+diff -rq "${CLAUDE_PLUGIN_ROOT}/shared/template" . | grep -v '^Only in \.'
+```
+
+## 5. Write the settings and texts (`texts`)
+
+Follow `${CLAUDE_PLUGIN_ROOT}/shared/site-format.md`, Languages and addresses, "To start a site". If a previous run stopped here, keep what is already written and do the rest. From the answers:
+- **`site.config.json`:** `languages` and `contact`, with `""` for a contact the person didn't choose. `url` keeps the template's value until the site has an address.
+- **`wrangler.json`:** `name`, the site's name in lowercase letters, numbers and hyphens.
+- **`src/i18n/`:** one file per language, with everything translated and the menu leading to the pages that exist.
+- **`src/content/pages/`:** the home page and each first page, in every language. The folder takes the page's name in the main language; the other languages give theirs in `address`. Delete a sample page the person didn't ask for.
+- **`src/content/posts/welcome/`:** delete it. The blog starts empty.
+- **`CLAUDE.md`:** the name and the sentence at the top. Keep the rest.
+- **`docs/site.md` and `docs/writing-guide.md`:** fill in every section in the person's language, headings included, because they're for the person to read and correct.
+
+`CODING_STANDARDS.md` and `docs/adr/` stay as copied.
+
+Write the pages as short, finished texts in the chosen tone. Use only facts the person gave: with few of them, a page is two or three sentences. List what is missing for them at the end, instead of inventing it or leaving a gap on the page.
+
+**Test:** read each file above again and compare it with the answers. Then this, which looks for the template's samples, prints nothing, or only sentences that are really the site's:
+
+```
+grep -rnE "Site name|One sentence about the site|One or two sentences that say|Say here|Tell the story|hello@example" CLAUDE.md docs src site.config.json
+```
+
+## 6. Open the site (`open`)
+
+1. `npm ci`, which installs the site's own programs inside the folder.
+2. `npm run check`. Fix what it names and run it again until it passes. That `url` is still the template's is expected; nothing else may be listed.
+3. `npm run dev`, which prints the local address. Request the home page, the blog and each page in every language: each one answers 200 and shows its title.
+4. Open the home page for the person, in the session's own browser or, without one, with `open <address>`.
+
+**Test:** the check passes and every address answers as above.
+
+## 7. Finish
+
+Tell the person:
+- that the site is ready on this computer, at which address, and that nobody else can see it yet;
+- its pages, in each language, and what is missing from the texts;
+- where their choices are written: `docs/site.md` and `docs/writing-guide.md`;
+- that they can ask for changes to the texts now. Leave the site open while they look, and close it with `npx astro dev stop` when they finish.
