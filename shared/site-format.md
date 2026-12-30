@@ -28,7 +28,7 @@ A site with one language has the same structure.
 ## Settings
 
 `site.config.json`:
-- `url`: the public address, `https://` and the domain alone. Canonical addresses, the sitemap and the RSS feed use it, so replace the template's `https://example.com` before a site goes live: the check doesn't notice it.
+- `url`: the public address, `https://` and the domain alone. Canonical addresses, the sitemap and the RSS feed use it, so a wrong one misleads search engines.
 - `languages`: lowercase codes, such as `en` or `pt-br`. The first is the main language.
 - `contact.email`, and `contact.whatsapp` with country code and digits only. `""` hides one.
 
@@ -39,7 +39,7 @@ A site with one language has the same structure.
 - Links in a text are written as addresses: `/blog/<post>/`, with the prefix when there is one.
 - Each language needs `src/i18n/<language>.json` and `src/content/pages/home/<language>.md`. Every other page, and every post, may exist in only some languages: it then appears only in those, and the language switch leads to the home page of the others. With one language there is no switch.
 - In a menu, `page` is the page's folder name (`about`, whatever its address), or `blog` for the post list. A menu lists only pages that exist in its language.
-- To start a site, keep an `en` file only if English is one of its languages: rename or copy the template's `en` files to each language's code, translate them and set `languages`. The template's texts, the post `welcome` included, are samples to replace or delete.
+- To start a site, change every setting above and `name` in `wrangler.json`, which must be unique in the Cloudflare account: a deploy replaces whatever has the same name there. Keep an `en` file only if English is one of its languages: rename or copy the template's `en` files to each language's code, translate them and set `languages`. The template's texts, the post `welcome` included, are samples to replace or delete.
 - To add a language later, add it at the end of `languages` with its two files.
 
 ## Fields
@@ -60,7 +60,7 @@ A post has no draft field: what isn't on `main` isn't published.
 
 - `npm ci` installs the exact versions in `package-lock.json`.
 - `npm run dev` opens the site on the computer. When Claude runs it, it stays on in the background until `npx astro dev stop`.
-- `npm run check` is the one check, the same on the computer and before a deploy. It covers folders, loose texts, languages, required fields, static output, links between the site's own pages, redirects and the sitemap. It names each problem and exits with 1, or leaves the site ready in `dist/`. Links to other sites aren't checked.
+- `npm run check` is the one check, the same on the computer and before a deploy. It covers folders, loose texts, languages, required fields, static output, links between the site's own pages, redirects and the sitemap. It names each problem and exits with 1, or leaves the site built in `dist/`. A passing check still lists the template's settings that must change before the site goes live. Links to other sites aren't checked.
 
 The sitemap is built with the site, as `sitemap-index.xml`, and never edited. `/sitemap.xml` leads to it.
 

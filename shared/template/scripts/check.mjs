@@ -82,6 +82,16 @@ function checkSettings() {
   return languages;
 }
 
+/** What still has the template's value. The site works on the computer, but can't go live like this. */
+function pendingSettings() {
+  const { url, contact } = readJson('site.config.json');
+  const pending = [];
+  if (url === 'https://example.com') pending.push('site.config.json: "url" is still the template\'s https://example.com');
+  if (contact.email === 'hello@example.com') pending.push('site.config.json: "contact.email" is still the template\'s hello@example.com');
+  if (readJson('wrangler.json').name === 'site') pending.push('wrangler.json: "name" is still the template\'s "site"');
+  return pending;
+}
+
 // ---------------------------------------------------------------- folders
 
 function checkFolders() {
@@ -329,4 +339,9 @@ if (!run('Checking texts and code', 'node_modules/astro/bin/astro.mjs', 'check')
 if (!run('Building the site', 'node_modules/astro/bin/astro.mjs', 'build')) finish();
 checkBuilt();
 finish();
-console.log('\nThe check passed: the site is ready in dist/.');
+console.log('\nThe check passed: the site is built in dist/.');
+const pending = pendingSettings();
+if (pending.length > 0) {
+  console.log('\nBefore it goes live, change:');
+  for (const text of pending) console.log(`- ${text}`);
+}
