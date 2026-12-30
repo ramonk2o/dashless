@@ -21,6 +21,18 @@ It's meant for small sites that must be light, fast, cheap and easy to maintain.
 
 Content is Markdown in a GitHub repository. Astro turns it into static pages, and GitHub Actions will check the site and publish it to Cloudflare. Every site is a copy of the same [template](shared/template), follows the same [structure](shared/site-format.md) and can have several languages. One command, `npm run check`, finds what is wrong with a site before it's published.
 
+## Protection of main
+
+`main` is the version of a site that is live. In a dashless site, recognized by its `.dashless/` folder, the plugin stops Claude when a command would push straight to `main`, and explains the approved way: push to another branch, open a pull request, and merge it after your OK. Other branches, tags and every other project aren't affected.
+
+`main` has to reach a new repository once. While the online repository is empty, Claude Code asks you to confirm that push; after it, pushes straight to `main` are blocked.
+
+This prevents accidents. It isn't a security barrier, and it can't catch:
+- pushes made outside Claude Code, such as in a terminal window, in another program or on GitHub's website;
+- disguised commands: a push inside a script, a Git shortcut (alias) or another program, or a change made through GitHub's API;
+- a merge you didn't approve: `gh pr merge` is the approved way, so it isn't blocked;
+- anything, if the plugin is turned off or its check can't run.
+
 ## Install
 
 Once the first version is released, in Claude Code:
