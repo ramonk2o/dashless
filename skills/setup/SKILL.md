@@ -33,7 +33,7 @@ Look at the open folder, hidden files included:
     "languages": ["en"],
     "name": "",
     "purpose": "",
-    "pages": [{ "name": "", "about": "" }],
+    "pages": [{ "name": "", "about": "", "addresses": { "en": "" } }],
     "contact": { "email": "", "whatsapp": "" },
     "tone": ""
   },
@@ -61,7 +61,7 @@ Then, in one message:
 - the contact it shows: an email, a WhatsApp number with country code, both or none;
 - the tone of voice, with two or three short examples to choose from, which also settle how it addresses the reader (`tu` or `você`, `tú` or `usted`).
 
-Ask again for what the site can't do without: its name, the number or address of a chosen contact, and at least one fact for each page.
+Ask again for what the site can't do without: its name, the number or address of a chosen contact, and at least one fact about each page's own subject. The name stays the same in every language, unless the person says otherwise.
 
 The look starts neutral and can change later.
 
@@ -76,7 +76,7 @@ sh "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/computer.sh"
 If it says this isn't a Mac, say that setup works only on a Mac for now, and stop.
 
 Then show in one message:
-- the answers, as you understood them, with the address of each page in each language;
+- the answers, as you understood them, with the address of each page in each language and how the texts address the reader;
 - the stack, the set of programs and services behind the site, one line each with what it's for:
 
 | Piece | What it's for |
@@ -118,7 +118,7 @@ diff -rq "${CLAUDE_PLUGIN_ROOT}/shared/template" . | grep -v '^Only in \.'
 
 ## 5. Write the settings and texts (`texts`)
 
-Follow `${CLAUDE_PLUGIN_ROOT}/shared/site-format.md`, Languages and addresses, "To start a site". If a previous run stopped here, keep what is already written and do the rest. From the answers:
+Follow `${CLAUDE_PLUGIN_ROOT}/shared/site-format.md`, Languages and addresses, "To start a site". If a previous run stopped here, finish what is missing and keep every sentence already written, even one the answers don't mention: the person may have added it. Ask about a doubtful one in step 7. From the answers:
 - **`site.config.json`:** `languages` and `contact`, with `""` for a contact the person didn't choose. `url` keeps the template's value until the site has an address.
 - **`wrangler.json`:** `name`, the site's name in lowercase letters, numbers and hyphens.
 - **`src/i18n/`:** one file per language, with everything translated and the menu leading to the pages that exist.
@@ -131,7 +131,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/shared/site-format.md`, Languages and addresses, "
 
 Write the pages as short, finished texts in the chosen tone. Use only facts the person gave: with few of them, a page is two or three sentences. List what is missing for them at the end, instead of inventing it or leaving a gap on the page.
 
-**Test:** read each file above again and compare it with the answers. Then this, which looks for the template's samples, prints nothing, or only sentences that are really the site's:
+**Test:** read each file above again: it's complete, and nothing in it contradicts the answers. Then this, which looks for the template's samples, prints nothing, or only sentences that are really the site's:
 
 ```
 grep -rnE "Site name|One sentence about the site|One or two sentences that say|Say here|Tell the story|hello@example" CLAUDE.md docs src site.config.json
