@@ -15,7 +15,7 @@ If Git is `old` or broken after a macOS update, the same command, or Software Up
 Update it where it is: the location the computer test prints shows who installed it.
 
 - **By a version manager** (the location has `.nvm`, `fnm`, `.volta`, `asdf` or `mise`): install version 26 with that manager.
-- **With Homebrew** (the test's `brew` line gives a location, and Node.js is missing or in that same folder): `brew install node@26`, which also updates an old one.
+- **With Homebrew** (the test's `brew` line gives a location, and Node.js is missing or in that same folder): `brew install node@26` when missing, `brew upgrade node` when old. If the test still says `old`, Homebrew's newest version isn't one the site accepts: run `brew install node@26`, then `brew unlink node && brew link --force --overwrite node@26`, so later sessions find it too.
 - **Otherwise,** the official installer:
 
 ```

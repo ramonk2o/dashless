@@ -14,7 +14,15 @@ A step is done when its test passes, not when a command ends or the person says 
 
 ## Where to start
 
-Look at the open folder, hidden files included:
+Run the computer test, which changes nothing:
+
+```
+sh "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/computer.sh"
+```
+
+If it says this isn't a Mac, say that setup works only on a Mac for now, and stop.
+
+Then look at the open folder, hidden files included:
 
 | It has | Do |
 |---|---|
@@ -67,15 +75,7 @@ The look starts neutral and can change later.
 
 ## 2. Show the plan and wait for the OK
 
-Run the computer test, which changes nothing:
-
-```
-sh "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/computer.sh"
-```
-
-If it says this isn't a Mac, say that setup works only on a Mac for now, and stop.
-
-Then show in one message:
+Show in one message:
 - the answers, as you understood them, with the address of each page in each language and how the texts address the reader;
 - the stack, the set of programs and services behind the site, one line each with what it's for:
 
@@ -89,7 +89,7 @@ Then show in one message:
 | GitHub, with GitHub CLI and GitHub Actions | Will keep a copy of the site online, check it and publish it. GitHub CLI is the program that talks to it |
 | Cloudflare, with Wrangler | Will host the site. Wrangler is the program that talks to it |
 
-- which programs are already installed and will be skipped, and which will be installed or updated, saying that macOS may ask for the Mac's password. An update applies to everything on the computer that uses the program;
+- from the computer test, which programs are already installed and will be skipped, and which will be installed or updated, saying that macOS may ask for the Mac's password. An update applies to everything on the computer that uses the program;
 - the folder where the site will be created, and that nothing goes live and no account is touched.
 
 Before an explicit OK, create and install nothing, not even `.dashless/`. A reply that changes something isn't the OK: show what changed and ask again. On the OK, write `.dashless/setup.json`.
