@@ -1,0 +1,15 @@
+{
+  "name": "dashless",
+  "description": "Marketplace for the dashless plugin.",
+  "owner": {
+    "name": "Ramon K.",
+    "email": "contato@ramonk.com"
+  },
+  "plugins": [
+    {
+      "name": "dashless",
+      "source": "./",
+      "description": "Create and maintain a small website with a blog entirely through Claude, without being an engineer."
+    }
+  ]
+}

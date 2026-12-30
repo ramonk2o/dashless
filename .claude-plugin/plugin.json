@@ -1,0 +1,13 @@
+{
+  "name": "dashless",
+  "version": "0.1.0",
+  "description": "Create and maintain a small website with a blog entirely through Claude, without being an engineer.",
+  "author": {
+    "name": "Ramon K.",
+    "email": "contato@ramonk.com"
+  },
+  "homepage": "https://github.com/ramonk2o/dashless",
+  "repository": "https://github.com/ramonk2o/dashless",
+  "license": "MIT",
+  "keywords": ["website", "blog", "astro", "cloudflare", "static-site", "publishing"]
+}
