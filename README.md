@@ -20,7 +20,7 @@ All planned:
 
 ## How sites work
 
-Content is Markdown in a GitHub repository. Astro turns it into static pages, and GitHub Actions checks the site and publishes it to Cloudflare. Every site follows the same structure and can have several languages.
+Content is Markdown in a GitHub repository. Astro turns it into static pages, and GitHub Actions checks the site and publishes it to Cloudflare. Every site is a copy of the same [template](shared/template), follows the same [structure](shared/site-format.md) and can have several languages. One command, `npm run check`, says whether a site is ready to publish.
 
 ## Install
 

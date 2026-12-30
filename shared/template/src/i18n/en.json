@@ -1,0 +1,32 @@
+{
+  "languageName": "English",
+  "site": {
+    "name": "Site name",
+    "description": "One sentence about the site."
+  },
+  "blog": {
+    "title": "Blog",
+    "description": "All posts, newest first."
+  },
+  "menu": [
+    { "label": "Home", "page": "home" },
+    { "label": "Blog", "page": "blog" },
+    { "label": "About", "page": "about" }
+  ],
+  "text": {
+    "skipToContent": "Skip to content",
+    "mainMenu": "Main menu",
+    "chooseLanguage": "Choose a language",
+    "latestPosts": "Latest posts",
+    "allPosts": "All posts",
+    "noPosts": "No posts yet.",
+    "updatedOn": "Updated on",
+    "contact": "Contact",
+    "email": "Email",
+    "whatsapp": "WhatsApp",
+    "rss": "RSS feed",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This address doesn't exist or has changed.",
+    "backToHome": "Go to the home page"
+  }
+}

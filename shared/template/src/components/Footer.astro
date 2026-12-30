@@ -1,0 +1,22 @@
+---
+import config from '../../site.config.json';
+import { address, textsOf } from '../i18n';
+
+interface Props {
+  language: string;
+}
+
+const { language } = Astro.props;
+const { site, text } = await textsOf(language);
+const { email, whatsapp } = config.contact;
+---
+
+<footer class="border-t border-border bg-surface text-sm text-muted">
+  <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6">
+    <p class="mr-auto">{site.name}</p>
+    {(email || whatsapp) && <p>{text.contact}:</p>}
+    {email && <a href={`mailto:${email}`}>{text.email}</a>}
+    {whatsapp && <a href={`https://wa.me/${whatsapp}`}>{text.whatsapp}</a>}
+    <a href={address(language, 'rss.xml')}>{text.rss}</a>
+  </div>
+</footer>

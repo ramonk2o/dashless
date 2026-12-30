@@ -1,0 +1,3 @@
+# Old addresses that lead to new ones, one per line: old address, new address, 301.
+# /old-address/ /blog/new-address/ 301
+/sitemap.xml /sitemap-index.xml 301

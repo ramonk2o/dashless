@@ -1,0 +1,66 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { address, mainLanguage, textsOf, type Translations } from '../i18n';
+import './theme.css';
+
+interface Props {
+  language: string;
+  title: string;
+  description: string;
+  /** Address of each existing version, this one included. Empty for a page search engines should skip. */
+  translations: Translations;
+  /** Shown in full as the page's title, without the site's name after it. */
+  fullTitle?: boolean;
+  type?: 'website' | 'article';
+  image?: { src: string; alt: string };
+  structuredData?: Record<string, unknown>;
+}
+
+const { language, title, description, translations, fullTitle, type = 'website', image, structuredData } = Astro.props;
+const { site, text } = await textsOf(language);
+
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const pageTitle = fullTitle ? title : `${title} | ${site.name}`;
+const canonical = translations[language] && absolute(translations[language]);
+const versions = Object.entries(translations);
+const mainVersion = translations[mainLanguage];
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    {versions.length > 1 && versions.map(([code, path]) => <link rel="alternate" hreflang={code} href={absolute(path)} />)}
+    {versions.length > 1 && mainVersion && <link rel="alternate" hreflang="x-default" href={absolute(mainVersion)} />}
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {image && <meta property="og:image" content={absolute(image.src)} />}
+    {image && <meta property="og:image:alt" content={image.alt} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={address(language, 'rss.xml')} />
+    {
+      structuredData && (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+      )
+    }
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#content" class="sr-only focus:not-sr-only focus:p-4">{text.skipToContent}</a>
+    <Header language={language} translations={translations} />
+    <main id="content" tabindex="-1" class="mx-auto w-full max-w-content grow px-4 py-10 outline-none">
+      <slot />
+    </main>
+    <Footer language={language} />
+  </body>
+</html>

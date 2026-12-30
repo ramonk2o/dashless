@@ -1,0 +1,15 @@
+---
+import PostList from '../../../components/PostList.astro';
+import { everyLanguage, languageRoutes, postsIn, textsOf } from '../../../i18n';
+import Base from '../../../layouts/Base.astro';
+
+export const getStaticPaths = languageRoutes;
+
+const { language } = Astro.props;
+const { blog } = await textsOf(language);
+---
+
+<Base language={language} title={blog.title} description={blog.description} translations={everyLanguage('blog/')}>
+  <h1>{blog.title}</h1>
+  <PostList language={language} posts={await postsIn(language)} />
+</Base>

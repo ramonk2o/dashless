@@ -1,0 +1,37 @@
+---
+// Leads to this page in the other languages or, where it isn't translated, to that language's home page.
+import { address, languages, textsOf, type Translations } from '../i18n';
+
+interface Props {
+  language: string;
+  translations: Translations;
+}
+
+const { language, translations } = Astro.props;
+const { text } = await textsOf(language);
+const options = await Promise.all(
+  languages.map(async (code) => ({
+    code,
+    name: (await textsOf(code)).languageName,
+    href: translations[code] ?? address(code),
+  })),
+);
+---
+
+{
+  options.length > 1 && (
+    <nav aria-label={text.chooseLanguage}>
+      <ul class="flex flex-wrap gap-x-3 gap-y-2 text-sm">
+        {options.map(({ code, name, href }) => (
+          <li>
+            {code === language ? (
+              <span lang={code} aria-current="true" class="font-semibold">{name}</span>
+            ) : (
+              <a href={href} lang={code} hreflang={code}>{name}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}

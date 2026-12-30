@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import { mainLanguage, splitId, translationsOf } from '../../i18n';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', (page) => splitId(page).name !== 'home');
+  return pages.map((page) => {
+    const { name, language } = splitId(page);
+    return {
+      params: { language: language === mainLanguage ? undefined : language, page: page.data.address ?? name },
+      props: { page, language },
+    };
+  });
+}
+
+const { page, language } = Astro.props;
+const { Content } = await render(page);
+---
+
+<Base language={language} title={page.data.title} description={page.data.description} translations={await translationsOf(page)}>
+  <h1>{page.data.title}</h1>
+  <div class="prose mt-6">
+    <Content />
+  </div>
+</Base>
