@@ -45,7 +45,7 @@ If the site was never published, offer to put it live. On a yes, write `.dashles
 Every change is made on a branch, a separate copy of the work, so the way back is always there. First:
 
 1. **Work not saved** (`git status --short`), except what an interrupted step left on this same branch.
-   - **Online, or never published with a branch other than `main` open:** show the person what it is. They choose: save it on a branch of its own, with a commit, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
+   - **Online, or never published with a branch other than `main` open:** show the person what it is. They choose: save it on a branch of its own, with a commit, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change. Commits that exist only on this computer's `main` (`git log origin/main..main`) get the same choice: `git branch <name> main` keeps them and, once that branch exists, `git switch main` and `git reset --keep origin/main` bring `main` back to the live version.
    - **Never published, on `main`:** it's part of the site as they have it, so it's saved on `main`. Without a history of its own, `git init -b main` first. Then `git add -A`, read `git status --short` for anything that isn't the site's or holds a password or key, and:
 
      ```
@@ -53,7 +53,7 @@ Every change is made on a branch, a separate copy of the work, so the way back i
      ```
 
      Tell the person that it stays on this computer.
-2. **Who signs the commits,** when `git config user.email` is empty: for a site online, set it as in `live.md`, step 8, "Git in this folder", without `git init`; for one never published, every commit and merge takes the same two `-c`.
+2. **Who signs the commits,** when `git config --local user.email` is empty, because the computer's own setting may hold the person's private email: for a site online, set it as in `live.md`, step 8, "Git in this folder", without `git init`; for one never published, every commit and merge takes the same two `-c`.
 3. **The branch,** remembering which one the person was on: `git switch --no-track -c <branch> origin/main`, or from `main` when the site was never published. If it already exists, continue on it, and once the interrupted step is saved, merge `origin/main`, or `main`, into it. Only when nothing on it is unsaved and `git merge-base --is-ancestor <branch> <origin/main or main>` succeeds is there nothing to continue: switch to `main`, delete it with `git branch -d` and create it again.
 
 ## The approval

@@ -5,7 +5,7 @@ The site's number is lower than the plugin's. The update goes one number at a ti
 **The files:** `U="${CLAUDE_PLUGIN_ROOT}/skills/setup/updates"` holds one folder per number, and `F="${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/format.mjs"` applies them.
 
 1. **The branch.** Prepare it (`existing.md`, On a branch).
-2. **How the site is now.** `npm ci`, then `npm run check`. Tell the person about a problem that is already there, so it isn't taken for the update's. It's fixed on this branch, with their OK, before the first step.
+2. **How the site is now.** `npm ci`, then `npm run check`. Tell the person about a problem that is already there, so it isn't taken for the update's. It's fixed on this branch, with their OK, before the first step. When going on with an interrupted update, skip this: the check fails until the step is finished.
 3. **Show the changes.** Read every `$U/<n>/steps.md` and run `node "$F" show`, which changes nothing. Tell the person, in plain words, what each number changes and why, and which of their files it touches. For each file of theirs that is merged or left to settle, and each text or look that "By hand" changes, show what is there now and what it would become. Wait for their OK to those; a no is a no to the update (`existing.md`, The approval). When nothing of theirs is touched, go on without asking: it's all on the branch.
 4. **Apply each number,** finishing one before starting the next:
    1. `node "$F" apply <n>`. If this step was interrupted, run it again.
