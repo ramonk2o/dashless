@@ -10,7 +10,7 @@ Before anything else, compare the number in the site's `.dashless/format.json` w
 - **The file is missing or has no number:** don't guess one. Look for it in the site's history (`git log -- .dashless/format.json`) and, on the person's OK, bring it back. Without one there, say that you can't tell which format the site follows, and stop.
 - **Otherwise:** go on.
 
-Then step 3 of SKILL.md, for the programs.
+Then step 3 of SKILL.md, for the programs, once in each run.
 
 ## 2. Where the site is
 
@@ -23,9 +23,9 @@ Then step 3 of SKILL.md, for the programs.
 ## 3. What to do
 
 - **An update or a new language that stopped halfway:** a branch `update-format` or `add-<language>` that isn't in `main` yet, or that is open now with changes not saved. Say what it holds: a change half made, or one that is ready and wasn't approved. An unfinished update goes on in `update.md`. For one that is ready, or a language other than the one asked for, the person chooses: go on with it, leave it for later or delete it.
-- **The number is lower than the plugin's:** read `update.md`. A language comes after it, once the update is approved.
+- **The number is lower than the plugin's:** read `update.md`. A language comes after it, once the update is approved, and waits if it isn't.
 - **The person asked for a language:** read `language.md`.
-- **Otherwise:** the report or, when setup hasn't finished, back to SKILL.md, Progress, which is also where the changes above lead then.
+- **Otherwise:** the report or, when setup hasn't finished, the steps left in SKILL.md, which is also where the changes above lead then.
 
 ## The report
 
@@ -45,8 +45,8 @@ If the site was never published, offer to put it live. On a yes, write `.dashles
 Every change is made on a branch, a separate copy of the work, so the way back is always there. First:
 
 1. **Work not saved** (`git status --short`), except what an interrupted step left on this same branch.
-   - **Online:** show the person what it is. They choose: save it on a branch of its own, with a commit, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
-   - **Never published:** it's part of the site as they have it, so it's saved on `main`. Without a history of its own, `git init -b main` first. Then `git add -A`, read `git status --short` for anything that isn't the site's or holds a password or key, and:
+   - **Online, or never published with a branch other than `main` open:** show the person what it is. They choose: save it on a branch of its own, with a commit, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
+   - **Never published, on `main`:** it's part of the site as they have it, so it's saved on `main`. Without a history of its own, `git init -b main` first. Then `git add -A`, read `git status --short` for anything that isn't the site's or holds a password or key, and:
 
      ```
      git -c user.name=dashless -c user.email=dashless@localhost commit -m "The site before the change"

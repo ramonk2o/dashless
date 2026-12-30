@@ -53,7 +53,7 @@ Then look at the open folder, hidden files included:
 - `done` receives `files`, `texts` and `open` (steps 4 to 6), then `repository`, `address`, `token`, `live` and `protection` (steps 8 to 12), each when its test passes.
 - It never holds a password, key or token, nor what is installed on the computer: that is tested in every run. It isn't sent to GitHub.
 
-To continue, with `files` in `done`, first follow `references/existing.md`, 1 to 3: an update that is pending or stopped halfway, or a language the person asks for, comes before the steps left.
+To continue, with `files` in `done`, first follow `references/existing.md`, 1 to 3: an update that is pending or stopped halfway, or a language the person asks for, comes before the steps left. While `texts` isn't in `done`, a new language only joins the answers.
 
 Then say in a sentence what is ready and what comes next. Run step 3, which is never skipped, saying what it will install and asking first, and the steps that aren't in `done`, in order. Once `texts` is in `done`, the site's files count, not the answers: the person may have changed them since. With `open` in `done` and `repository` not, repeat step 6 and go on to step 7. With `live` in `done`, the site is online: once the steps left are finished, repeat the test of step 11, so the person sees that it works.
 
