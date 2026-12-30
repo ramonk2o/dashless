@@ -1,3 +1,7 @@
 # About this site
 
-This folder holds what the site is for, how to write for it and the decisions about how it's built. Nothing here is published.
+Nothing in this folder is published.
+
+- `site.md`: what the site is for.
+- `writing-guide.md`: how to write for it.
+- `adr/`: the decisions about how it's built (ADR stands for architecture decision record), one per file.

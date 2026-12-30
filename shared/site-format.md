@@ -17,7 +17,9 @@ Every dashless site has the structure below. `shared/template/` is a complete, n
 | `src/pages/` | The site's addresses. `[...language]/` serves every language with the same files |
 | `src/content.config.ts` | The fields of posts, pages and `src/i18n/` files |
 | `public/` | Files published as they are. `_redirects` leads old addresses to new ones, one per line: `/old/ /new/ 301` |
-| `docs/` | Site description, writing guide and decisions. Not published |
+| `CLAUDE.md` | What the site is, its stack, how to work in it and where each rule lives. Short |
+| `CODING_STANDARDS.md` | How the site's code is written |
+| `docs/` | `site.md`, the site description; `writing-guide.md`; `adr/`, one numbered file per decision about how the site is built. Not published |
 | `.dashless/format.json` | The number of the format the site follows. Setup's progress also goes in `.dashless/` |
 | `site.config.json` | The site's address, languages and contact |
 | `wrangler.json` | What Cloudflare publishes. `name` is the site's name there |
@@ -39,7 +41,7 @@ A site with one language has the same structure.
 - Links in a text are written as addresses: `/blog/<post>/`, with the prefix when there is one.
 - Each language needs `src/i18n/<language>.json` and `src/content/pages/home/<language>.md`. Every other page, and every post, may exist in only some languages: it then appears only in those, and the language switch leads to the home page of the others. With one language there is no switch.
 - In a menu, `page` is the page's folder name (`about`, whatever its address), or `blog` for the post list. The check fails on a menu that leads to a page with no text in its language.
-- To start a site, change every setting above and `name` in `wrangler.json`, which must be unique in the Cloudflare account: a deploy replaces whatever has the same name there. Keep an `en` file only if English is one of its languages: rename or copy the template's `en` files to each language's code, translate them and set `languages`. The template's texts, the post `welcome` included, are samples to replace or delete.
+- To start a site, change every setting above and `name` in `wrangler.json`, which must be unique in the Cloudflare account: a deploy replaces whatever has the same name there. Keep an `en` file only if English is one of its languages: rename or copy the template's `en` files to each language's code, translate them and set `languages`. The template's texts, the post `welcome` included, are samples to replace or delete, and so are the name and the sentence at the top of `CLAUDE.md`, `docs/site.md` and the first sections of `docs/writing-guide.md`.
 - To add a language later, add it at the end of `languages` with its two files.
 
 ## Fields
@@ -64,4 +66,4 @@ A post has no draft field: what isn't on `main` isn't published.
 
 The sitemap is built with the site, as `sitemap-index.xml`, and never edited. `/sitemap.xml` leads to it.
 
-An approved exception to the structure changes the lists at the top of `check.mjs`, with its reason in `docs/`.
+An approved exception to the structure changes the lists at the top of `check.mjs`, with its reason in `docs/adr/`.

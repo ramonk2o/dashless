@@ -5,12 +5,12 @@ import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// The site's structure. An approved exception is added here, with its reason in docs/.
+// The site's structure. An approved exception is added here, with its reason in docs/adr/.
 const ROOT_FOLDERS = ['.dashless', 'dist', 'docs', 'node_modules', 'public', 'scripts', 'src'];
 const SRC_FOLDERS = ['components', 'content', 'i18n', 'layouts', 'pages'];
 const SRC_FILES = ['content.config.ts'];
 const CONTENT_FOLDERS = ['pages', 'posts'];
-const REQUIRED = ['.dashless/format.json', 'docs', 'src/components', 'src/content/pages', 'src/content/posts', 'src/i18n', 'src/layouts', 'src/pages'];
+const REQUIRED = ['.dashless/format.json', 'CLAUDE.md', 'CODING_STANDARDS.md', 'docs/adr', 'docs/site.md', 'docs/writing-guide.md', 'src/components', 'src/content/pages', 'src/content/posts', 'src/i18n', 'src/layouts', 'src/pages'];
 const IMAGES = ['.avif', '.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp'];
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LANGUAGE = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/;
