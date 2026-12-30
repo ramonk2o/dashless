@@ -291,7 +291,10 @@ function checkBuilt() {
     if (files.has(file)) for (const link of locations(file)) listed.add(link);
     else problem(`dist/sitemap-index.xml: lists ${part}, which doesn't exist`);
   }
+  const ownFiles = new Set(filesIn('public').map((file) => file.replaceAll('\\', '/')));
   for (const [file, { noindex }] of pages) {
+    // Not a page: a file published as it is, such as the one that proves to Google who owns the site.
+    if (ownFiles.has(file)) continue;
     const address = encodeURI(`${origin}/${file.replace(/index\.html$/, '')}`);
     if (!noindex && !listed.delete(address)) problem(`Incomplete sitemap: ${address.slice(origin.length)} isn't in it`);
     if (noindex) listed.delete(address);
