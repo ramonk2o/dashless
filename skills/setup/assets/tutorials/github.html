@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect GitHub</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Sources: docs.github.com, "Creating an account on GitHub"; GitHub CLI manual, "gh auth login".
+     Not confirmed on a real screen: the wording of the sign-up steps, "Continue" and "Authorize github". -->
+<h1>Connect GitHub</h1>
+<p>GitHub keeps every version of your site online. You do these steps in your own browser, and Claude waits.</p>
+
+<h2>1. Create an account</h2>
+<p>Skip this part if you already have one.</p>
+<ol>
+<li>On the page <code>github.com/signup</code>, fill in your email, a password and a username. The free plan is enough.</li>
+<li>GitHub sends a code to your email. Type it on the page to confirm that the email is yours.</li>
+</ol>
+
+<h2>2. Let this computer use your account</h2>
+<ol>
+<li>Claude shows you a code with eight characters, such as <code>AB12-CD34</code>.</li>
+<li>On the page <code>github.com/login/device</code>, sign in if it asks, and check that the account is the one the site will belong to.</li>
+<li>Type the code and choose <b>Continue</b>.</li>
+<li>The page shows what GitHub CLI, the program Claude uses, will be able to do. Choose <b>Authorize github</b>.</li>
+</ol>
+<div class="note">Type only a code that Claude showed you now, in this conversation. Your password goes only on GitHub's page, never in the conversation.</div>
+</body>
+</html>

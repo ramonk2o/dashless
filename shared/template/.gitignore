@@ -4,6 +4,10 @@ dist/
 .astro/
 .wrangler/
 
+# Setup's progress and tutorials, only for this computer
+.dashless/setup.json
+.dashless/tutorials/
+
 # Secrets never go in the repository
 .env
 .env.*

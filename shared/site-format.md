@@ -20,17 +20,18 @@ Every dashless site has the structure below. `shared/template/` is a complete, n
 | `CLAUDE.md` | What the site is, its stack, how to work in it and where each rule lives. Short |
 | `CODING_STANDARDS.md` | How the site's code is written |
 | `docs/` | `site.md`, the site description; `writing-guide.md`; `adr/`, one numbered file per decision about how the site is built. Not published |
-| `.dashless/format.json` | The number of the format the site follows. Setup's progress also goes in `.dashless/` |
+| `.dashless/format.json` | The number of the format the site follows. `.dashless/` also holds setup's progress and tutorials, which stay on the computer |
 | `site.config.json` | The site's address, languages and contact |
 | `wrangler.json` | What Cloudflare publishes. `name` is the site's name there |
 | `scripts/` | `check.mjs`, the check |
+| `.github/workflows/publish.yml` | What GitHub runs: the check, on every pull request and on `main`, and then, only on `main`, the publication on Cloudflare |
 
 A site with one language has the same structure.
 
 ## Settings
 
 `site.config.json`:
-- `url`: the public address, `https://` and the domain alone. Canonical addresses, the sitemap and the RSS feed use it, so a wrong one misleads search engines.
+- `url`: the public address, `https://` and the domain alone. Canonical addresses, the sitemap and the RSS feed use it, so a wrong one misleads search engines. At a free Cloudflare address it's `https://<name>.<account's part>.workers.dev`, with `name` from `wrangler.json`, and the check compares them.
 - `languages`: lowercase codes, such as `en` or `pt-br`. The first is the main language.
 - `contact.email`, and `contact.whatsapp` with country code and digits only. `""` hides one.
 
@@ -62,7 +63,7 @@ A post has no draft field: what isn't on `main` isn't published.
 
 - `npm ci` installs the exact versions in `package-lock.json`.
 - `npm run dev` opens the site on the computer. When Claude runs it, it stays on in the background until `npx astro dev stop`.
-- `npm run check` is the one check, the same on the computer and before a deploy. It covers folders, loose texts, languages, required fields, static output, links between the site's own pages, redirects and the sitemap. It names each problem and exits with 1, or leaves the site built in `dist/`. A passing check still lists the template's settings that must change before the site goes live. Links to other sites aren't checked.
+- `npm run check` is the one check, the same on the computer and before a deploy. It covers folders, loose texts, languages, required fields, static output, links between the site's own pages, redirects and the sitemap. It names each problem and exits with 1, or leaves the site built in `dist/`. A passing check still lists the template's settings that must change before the site goes live. `npm run check -- --live`, which GitHub runs before publishing, fails on them. Links to other sites aren't checked.
 
 The sitemap is built with the site, as `sitemap-index.xml`, and never edited. `/sitemap.xml` leads to it.
 

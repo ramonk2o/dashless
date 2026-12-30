@@ -4,14 +4,14 @@ A Claude Code plugin that lets someone who isn't an engineer create and maintain
 
 It's meant for small sites that must be light, fast, cheap and easy to maintain. It leaves out sites that need a CMS, a database or a back-end.
 
-> **Status:** in development, with no version released yet. `setup` already creates a site on the computer; it doesn't put it live yet.
+> **Status:** in development, with no version released yet. `setup` creates a site and puts it live, at a free Cloudflare address.
 
 ## Skills
 
 | Skill | What it does | State |
 |---|---|---|
-| `setup` | Prepares the Mac, asks about the site and creates it on the computer. Only its command starts it: `/dashless:setup`, in an empty folder | Ready |
-| `setup`, next | Prepares the accounts, puts the site live and keeps its format up to date | Planned |
+| `setup` | Prepares the Mac, asks about the site, creates it on the computer and, after your OK, puts it live from your own GitHub and Cloudflare accounts. Only its command starts it: `/dashless:setup`, in an empty folder | Ready |
+| `setup`, next | Keeps the site's format up to date and adds languages | Planned |
 | `blog` | Creates, edits and reviews posts | Planned |
 | `site` | Creates and changes pages, navigation and visual identity | Planned |
 | `publish` | Shows what will go live, asks for approval and publishes it | Planned |
@@ -19,7 +19,7 @@ It's meant for small sites that must be light, fast, cheap and easy to maintain.
 
 ## How sites work
 
-Content is Markdown in a GitHub repository. Astro turns it into static pages, and GitHub Actions will check the site and publish it to Cloudflare. Every site is a copy of the same [template](shared/template), follows the same [structure](shared/site-format.md) and can have several languages. One command, `npm run check`, finds what is wrong with a site before it's published.
+Content is Markdown in a GitHub repository. Astro turns it into static pages, and GitHub Actions checks the site and publishes it to Cloudflare. A site that fails the check isn't published, and the live one stays up. Every site is a copy of the same [template](shared/template), follows the same [structure](shared/site-format.md) and can have several languages. One command, `npm run check`, finds what is wrong with a site before it's published.
 
 ## Protection of main
 
@@ -27,7 +27,9 @@ Content is Markdown in a GitHub repository. Astro turns it into static pages, an
 
 `main` has to reach a new repository once. While the online repository is empty, Claude Code asks you to confirm that push; after it, pushes straight to `main` are blocked.
 
-This prevents accidents. It isn't a security barrier, and it can't catch:
+Where your GitHub plan allows it, `setup` also turns on GitHub's own protection of `main`. For a private repository that takes a paid plan; without it, `setup` says what stays unprotected.
+
+The plugin's block prevents accidents. It isn't a security barrier, and it can't catch:
 - pushes made outside Claude Code, such as in a terminal window, in another program or on GitHub's website;
 - disguised commands: a push inside a script, a Git shortcut (alias) or another program, or a change made through GitHub's API;
 - a merge you didn't approve: `gh pr merge` is the approved way, so it isn't blocked;

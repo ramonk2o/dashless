@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let GitHub publish on Cloudflare</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Sources: developers.cloudflare.com, "GitHub Actions" and "Account API tokens"; docs.github.com, "Using secrets in GitHub Actions".
+     Not confirmed on a real screen: how the template and its scope are shown, and whether every label is as written here. -->
+<h1>Let GitHub publish on Cloudflare</h1>
+<p>You create a key on Cloudflare, called an API token, and paste it on GitHub. With it, GitHub can publish your site by itself. Both pages are open in your own browser.</p>
+<div class="note">The token works like a password. It goes from Cloudflare's page straight to GitHub's page. Never paste it in the conversation with Claude, in a file or in a message.</div>
+
+<h2>1. Create the token on Cloudflare</h2>
+<ol>
+<li>On the page <b>Account API tokens</b>, choose <b>Create token</b>.</li>
+<li>Under <b>Permission policies</b>, choose the template <b>Edit Cloudflare Workers</b>. Keep the permissions it brings.</li>
+<li>Give it a name that says what it's for, such as <code>GitHub publishes my site</code>.</li>
+<li>If it asks which account or domains it's for, choose only the account of this site.</li>
+<li>Under <b>Token expiration</b>, choose <b>No expiration</b>. With a date, the site would stop being updated on that day until you made a new token.</li>
+<li>Choose <b>Review token</b>, then <b>Create token</b>.</li>
+<li>Copy the token. Cloudflare shows it only once, so keep the page open until the next part is done.</li>
+</ol>
+
+<h2>2. Store it on GitHub</h2>
+<ol>
+<li>Go to the GitHub page that Claude opened, <b>New secret</b>. To find it by hand: your site's repository, <b>Settings</b>, <b>Secrets and variables</b>, <b>Actions</b>, <b>New repository secret</b>.</li>
+<li>In <b>Name</b>, type exactly: <code>CLOUDFLARE_API_TOKEN</code></li>
+<li>In <b>Secret</b>, paste the token.</li>
+<li>Choose <b>Add secret</b>. From then on, nobody can read it, not even you.</li>
+<li>Copy any other text, so the token leaves the computer's clipboard, and close Cloudflare's page.</li>
+</ol>
+
+<h2>3. Tell Claude it's done</h2>
+<p>Say only that it's done. Claude checks that GitHub has a secret with this name, without seeing what's in it.</p>
+</body>
+</html>
