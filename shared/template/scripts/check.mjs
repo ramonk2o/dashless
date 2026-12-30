@@ -1,5 +1,6 @@
 // The site's check: folders, languages, required fields, types, static output, links and sitemap.
 // It names every problem it finds and exits with 1. It never changes the site's own files.
+// With --live, as GitHub runs it before publishing, a setting that is still the template's is a problem too.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
@@ -10,13 +11,14 @@ const ROOT_FOLDERS = ['.dashless', 'dist', 'docs', 'node_modules', 'public', 'sc
 const SRC_FOLDERS = ['components', 'content', 'i18n', 'layouts', 'pages'];
 const SRC_FILES = ['content.config.ts'];
 const CONTENT_FOLDERS = ['pages', 'posts'];
-const REQUIRED = ['.dashless/format.json', 'CLAUDE.md', 'CODING_STANDARDS.md', 'docs/adr', 'docs/site.md', 'docs/writing-guide.md', 'src/components', 'src/content/pages', 'src/content/posts', 'src/i18n', 'src/layouts', 'src/pages'];
+const REQUIRED = ['.dashless/format.json', '.github/workflows/publish.yml', 'CLAUDE.md', 'CODING_STANDARDS.md', 'docs/adr', 'docs/site.md', 'docs/writing-guide.md', 'src/components', 'src/content/pages', 'src/content/posts', 'src/i18n', 'src/layouts', 'src/pages'];
 const IMAGES = ['.avif', '.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp'];
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LANGUAGE = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/;
 
 process.chdir(join(dirname(fileURLToPath(import.meta.url)), '..'));
 
+const live = process.argv.includes('--live');
 const problems = [];
 const problem = (text) => problems.push(text);
 
@@ -61,6 +63,12 @@ function checkSettings() {
 
   if (!URL.canParse(config.url) || new URL(config.url).origin !== config.url || !config.url.startsWith('https://')) {
     problem(`site.config.json: "url" must be the site's address alone, such as https://example.com, not ${JSON.stringify(config.url)}`);
+  }
+  const name = readJson('wrangler.json')?.name;
+  if (typeof name !== 'string' || !NAME.test(name) || name.length > 63) {
+    problem('wrangler.json: "name" must have only lowercase letters, numbers and hyphens, up to 63');
+  } else if (/\.workers\.dev$/.test(config.url) && !new RegExp(`^https://${name}\\.[a-z0-9-]+\\.workers\\.dev$`).test(config.url)) {
+    problem(`site.config.json: "url" must be https://${name}.<the account's part>.workers.dev, because "name" in wrangler.json is ${JSON.stringify(name)}`);
   }
   const { email, whatsapp } = config.contact ?? {};
   if (typeof email !== 'string' || (email && !/^[^\s@]+@[^\s@]+$/.test(email))) {
@@ -330,6 +338,7 @@ const languages = checkSettings();
 checkFolders();
 if (languages.length > 0) checkContent(languages);
 checkStaticSource();
+if (live && problems.length === 0) for (const text of pendingSettings()) problem(text);
 finish();
 
 if (!existsSync('node_modules/astro')) {

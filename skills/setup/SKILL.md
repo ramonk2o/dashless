@@ -1,14 +1,14 @@
 ---
 name: setup
-description: Creates your website on this Mac, step by step, or continues a setup that stopped.
+description: Creates your website on this Mac and puts it live, step by step, or continues a setup that stopped.
 disable-model-invocation: true
 ---
 
 # Setup
 
-Takes an empty folder to a small website with a blog that opens on this Mac and passes its check. It doesn't publish: the site stays on the computer, and no account is touched.
+Takes an empty folder to a small website with a blog, first on this Mac, then live at a free Cloudflare address, published from the person's own GitHub account.
 
-The person may not be an engineer. Answer in their language, in plain words, explain each technical term the first time it comes up, and do everything you can yourself. A password is typed only by the person, in the window macOS opens: never ask for one or pass it in a command.
+The person may not be an engineer. Answer in their language, in plain words, explain each technical term the first time it comes up, and do everything you can yourself. Passwords, keys and tokens are typed only by the person, in the window or page that needs them: never ask for one or pass it in a command.
 
 A step is done when its test passes, not when a command ends or the person says so. When a test fails, find the cause and fix it before the next step.
 
@@ -50,10 +50,10 @@ Then look at the open folder, hidden files included:
 ```
 
 - It's written as soon as the person gives the OK of step 2, so the file existing means the answers are approved.
-- `done` receives `files`, `texts` and `open` (steps 4 to 6), each when its test passes.
-- It never holds a password, key or token, nor what is installed on the computer: that is tested in every run.
+- `done` receives `files`, `texts` and `open` (steps 4 to 6), then `repository`, `address`, `token`, `live` and `protection` (steps 8 to 12), each when its test passes.
+- It never holds a password, key or token, nor what is installed on the computer: that is tested in every run. It isn't sent to GitHub.
 
-To continue, say in a sentence what is ready and what comes next. Then run step 3, which is never skipped, saying what it will install and asking first, and the steps that aren't in `done`, in order. Once `texts` is in `done`, the site's files count, not the answers: the person may have changed them since. With every step in `done`, repeat step 6, so the person sees that the site still works.
+To continue, say in a sentence what is ready and what comes next. Then run step 3, which is never skipped, saying what it will install and asking first, and the steps that aren't in `done`, in order. Once `texts` is in `done`, the site's files count, not the answers: the person may have changed them since. With `open` in `done` and `repository` not, step 7 comes next, even in a new conversation. With `live` in `done`, the site is online: once the steps left are finished, repeat the test of step 11, so the person sees that it works.
 
 ## 1. Ask about the site
 
@@ -85,12 +85,12 @@ Show in one message:
 | Tailwind CSS | The look: colors, fonts and spacing |
 | TypeScript | Finds mistakes in the site's code |
 | Node.js | Runs these programs on the computer |
-| Git | Will keep the history of every change, once the site is on GitHub |
-| GitHub, with GitHub CLI and GitHub Actions | Will keep a copy of the site online, check it and publish it. GitHub CLI is the program that talks to it |
-| Cloudflare, with Wrangler | Will host the site. Wrangler is the program that talks to it |
+| Git | Keeps the history of every change |
+| GitHub, with GitHub CLI and GitHub Actions | Keeps the site's private copy online, checks it and publishes it. GitHub CLI is the program that talks to it |
+| Cloudflare, with Wrangler | Hosts the site. Wrangler is the program that talks to it |
 
 - from the computer test, which programs are already installed and will be skipped, and which will be installed or updated, saying that macOS may ask for the Mac's password. An update applies to everything on the computer that uses the program;
-- the folder where the site will be created, and that nothing goes live and no account is touched.
+- the folder where the site will be created, and that this OK covers only the site on this computer: accounts and going live come later, with an OK of their own.
 
 Before an explicit OK, create and install nothing, not even `.dashless/`. A reply that changes something isn't the OK: show what changed and ask again. On the OK, write `.dashless/setup.json`.
 
@@ -146,10 +146,37 @@ grep -rnE "Site name|One sentence about the site|One or two sentences that say|S
 
 **Test:** the check passes and every address answers as above.
 
-## 7. Finish
+## 7. Show it and ask about going live
 
 Tell the person:
-- that the site is ready on this computer, at which address, and that nobody else can see it: putting it live isn't available in this version of dashless;
+- that the site is ready on this computer, at which address, and that nobody else can see it yet;
 - its pages, in each language, and what is missing from the texts;
 - where their choices are written: `docs/site.md` and `docs/writing-guide.md`;
 - that they can ask for changes to the texts now. Leave the site open while they look, and close it with `npx astro dev stop` when they finish.
+
+Then ask whether to put it live now, saying what that involves:
+- an account on GitHub and one on Cloudflare, both free and in their name, created or signed in to by them, with a tutorial for each part;
+- a private repository, the site's folder on GitHub, which only they see;
+- a key that lets GitHub publish on Cloudflare, stored only on GitHub;
+- a free address ending in `workers.dev`, whose middle part they choose. A domain of their own isn't available in this version of dashless;
+- that they still see and approve the version before it's published.
+
+Without an explicit OK, stop here: the site stays on the computer, and `/dashless:setup` in this folder continues from this point.
+
+## 8 to 12. Put it live
+
+A site without `.github/workflows/publish.yml` came from an earlier version of this plugin. Copy `.github/`, `.gitignore` and the check from `${CLAUDE_PLUGIN_ROOT}/shared/template/` to the same places, and bring to `wrangler.json`, `CLAUDE.md` and `docs/adr/` what the template's have and the site's lack, keeping the site's name and sentence. If the person approved a change in one of these files, keep it. Then run `npm run check`.
+
+Read `${CLAUDE_SKILL_DIR}/references/live.md` and follow it, in order:
+
+| Step | In `done` |
+|---|---|
+| 8. GitHub and the online repository | `repository` |
+| 9. Cloudflare and the address | `address` |
+| 10. The token | `token` |
+| 11. The first publication | `live` |
+| 12. Protection of main | `protection` |
+
+## 13. Finish
+
+Tell the person the public address, what protects the live version and what doesn't (step 12), and how it changes from now on: they ask Claude, see the result, and it goes live only after their OK.

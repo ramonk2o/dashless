@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prepare Cloudflare and choose the address</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Sources: developers.cloudflare.com, "Create account", "Verify email address", "workers.dev" and "Find account and zone IDs".
+     Not confirmed on a real screen: what a new account shows the first time it opens Workers & Pages. -->
+<h1>Prepare Cloudflare and choose the address</h1>
+<p>Cloudflare hosts your site: it delivers the pages to whoever visits. You do these steps in your own browser, and Claude waits.</p>
+
+<h2>1. Create an account</h2>
+<p>Skip this part if you already have one.</p>
+<ol>
+<li>On the page <code>dash.cloudflare.com/sign-up</code>, fill in your email and a password and choose <b>Create Account</b>. The free plan is enough. If it offers to add a domain, leave that for later.</li>
+<li>Open the email Cloudflare sends you and follow its link, to confirm that the email is yours. Look in the spam folder if it doesn't arrive.</li>
+</ol>
+
+<h2>2. Choose the address</h2>
+<p>Your site's address will be <code>site-name.your-part.workers.dev</code>. You choose <code>your-part</code> once, and it's the same for every site in this account.</p>
+<ol>
+<li>In Cloudflare, open <b>Workers &amp; Pages</b>. If it asks you to choose a subdomain, that is <code>your-part</code>.</li>
+<li>Find <b>Your subdomain</b>. To choose another one, use <b>Change</b> beside it.</li>
+</ol>
+<div class="note">If this account already has other sites, don't change <code>your-part</code>: their addresses would change too.</div>
+
+<h2>3. Tell Claude</h2>
+<p>From the same page, paste in the conversation:</p>
+<ol>
+<li>the whole subdomain, such as <code>your-part.workers.dev</code>;</li>
+<li>the <b>Account ID</b>, under <b>Account Details</b>, with the copy button beside it. It's a long code that says which account is yours. It opens nothing by itself.</li>
+</ol>
+</body>
+</html>
