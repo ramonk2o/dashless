@@ -39,7 +39,7 @@ git config --local --replace-all credential.https://github.com.helper ''
 git config --local --add credential.https://github.com.helper "!'$(command -v gh)' auth git-credential"
 ```
 
-The email is the one GitHub gives each account to keep the real one private. If the folder already had commits or an `origin` that setup didn't create (its own say `The site before the change`), ask the person what they are before going on.
+The email is the one GitHub gives each account to keep the real one private. If the folder already had an `origin` that setup didn't create, or commits that don't start from one of its own (`The site before the change`), ask the person what they are before going on.
 
 **The repository.** `<repository>` is the `name` in `wrangler.json`. If the account already has one with that name, use it when it's private and empty, left by a setup that stopped. Otherwise choose another name with the person, for the repository only. From here on, read `<account>/<repository>` from `git remote get-url origin`, since the two names may differ. Create it empty, without README, license or `.gitignore`, and without sending anything:
 

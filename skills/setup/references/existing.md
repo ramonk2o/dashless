@@ -22,7 +22,7 @@ Then step 3 of SKILL.md, for the programs.
 
 ## 3. What to do
 
-- **An update or a new language that stopped halfway:** a branch `update-format` or `add-<language>` that isn't in `main` yet. Say so and go on with it, in its own reference.
+- **An update or a new language that stopped halfway:** a branch `update-format` or `add-<language>` that isn't in `main` yet. Say what it holds: a change half made, or one that is ready and wasn't approved. An unfinished update goes on in `update.md`. For one that is ready, or a language other than the one asked for, the person chooses: go on with it, leave it for later or delete it.
 - **The number is lower than the plugin's:** read `update.md`. A language comes after it, once the update is approved.
 - **The person asked for a language:** read `language.md`.
 - **Otherwise:** the report.

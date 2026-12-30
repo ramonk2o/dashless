@@ -27,7 +27,7 @@ Changing the main language isn't offered, nor is reordering `languages`: every a
    list | comm -23 "$(git rev-parse --git-dir)/addresses-before" -
    ```
 
-   `git diff --stat` shows no change to a text that already existed, besides the two in `docs/`. Commit with `git add -A` and `git commit -m "Add <language>"`.
+   Commit with `git add -A` and `git commit -m "Add <language>"`. In `git show --stat`, only `site.config.json` and the two files in `docs/` existed before: everything else is new.
 5. **The approval** (`existing.md`). Show each new page, and that the language switch now appears. Offer the text for the person, or someone who speaks the language, to read before the OK.
 
 **Test:** the check passes, no address was lost, and every page of the new language answers 200 with its title.
