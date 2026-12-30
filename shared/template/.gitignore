@@ -1,0 +1,15 @@
+# Installed and generated
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Secrets never go in the repository
+.env
+.env.*
+.dev.vars*
+
+# Computer and personal files
+.DS_Store
+.claude/settings.local.json
+CLAUDE.local.md

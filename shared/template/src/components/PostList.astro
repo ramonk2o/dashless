@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { entryAddress, formatDate, textsOf } from '../i18n';
+
+interface Props {
+  language: string;
+  posts: CollectionEntry<'posts'>[];
+  /** Level of each post's title: one below the title above the list. */
+  heading?: 'h2' | 'h3';
+}
+
+const { language, posts, heading: Heading = 'h2' } = Astro.props;
+const { text } = await textsOf(language);
+---
+
+{
+  posts.length === 0 ? (
+    <p class="mt-6 text-muted">{text.noPosts}</p>
+  ) : (
+    <ul class="mt-6 space-y-8">
+      {posts.map((post) => (
+        <li>
+          <Heading class="text-xl">
+            <a href={entryAddress(post)}>{post.data.title}</a>
+          </Heading>
+          <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-sm text-muted">
+            {formatDate(post.data.date, language)}
+          </time>
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}

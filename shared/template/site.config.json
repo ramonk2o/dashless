@@ -1,0 +1,8 @@
+{
+  "url": "https://example.com",
+  "languages": ["en"],
+  "contact": {
+    "email": "hello@example.com",
+    "whatsapp": ""
+  }
+}
