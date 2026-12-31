@@ -2,6 +2,12 @@
 
 The way from a request to the live site, for whoever makes the change: a skill, or Claude without one. It's for a site that is online; `CLAUDE.md` says how to tell. Each request gets one branch and one pull request, and each language of a post its own.
 
+If `gh`, `node` or `npm` isn't found, it may be installed where this session doesn't look. Start each command with this and, if it still isn't found, the owner runs `/dashless:setup`, which installs what is missing:
+
+```
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:/opt/homebrew/opt/node@26/bin:/usr/local/opt/node@26/bin:$HOME/.local/bin"
+```
+
 ## 1. Start from the live version
 
 1. If `git config --local user.email` is empty, set who signs the commits. The computer's own setting may hold the owner's private email; this one is the address GitHub gives the account to keep it private:

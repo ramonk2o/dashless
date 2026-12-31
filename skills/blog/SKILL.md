@@ -25,13 +25,13 @@ The person may not be an engineer. Answer in their language, in plain words, and
 | A text | Step 1 |
 | An idea | Ask for the facts it can't do without. Write the text by the writing guide, with only what they gave, and show it with a title, a description and the questions still open. Once they accept it, step 2 |
 | A question about their drafts | Drafts, below |
-| A draft to continue or publish | Find it in Drafts. With the unsaved work settled by `docs/publishing.md`, step 1, switch to its branch, bring GitHub's version of it (`git pull --ff-only`), then `origin/main`, and push. If the two versions differ, show both and let the person choose. Make the change they ask for, if any, by step 2, and go on to step 3 |
+| A draft to continue or publish | Find it in Drafts. With the unsaved work settled by `docs/publishing.md`, step 1, switch to its branch, bring GitHub's version of it (`git pull --ff-only`), merge `origin/main` into it and push. If the two versions differ, show both and let the person choose. If the post is live in another language, the draft is a translation: read `references/translation.md` too. Make the change they ask for, if any, by step 2, and go on to step 3 |
 | A published post to translate | Read `references/translation.md` |
 | A published post to change or take off the site | `docs/publishing.md`, like any other change to the site |
 
 ## 1. Report, changing nothing
 
-Read the whole text and answer with what you would adjust, each item with the passage, what it would become and why:
+Answer with what you would adjust, each item with the passage, what it would become and why:
 - **Spelling and grammar.**
 - **Formatting:** section titles, lists, links, tables, images without a description.
 - **Meaning:** a passage that is ambiguous, contradicts another or doesn't say what it seems to want to.
@@ -59,7 +59,7 @@ A draft needs no OK: it's on GitHub, where only they see it, and nothing of it i
 
 ## 3. Show it
 
-`docs/publishing.md`, step 3, with the post's address on the computer, which answers 200 and shows its title. Say that it's saved as a draft and that only they see it, repeat any question still open, and ask what they want: change something (step 2 again), leave it as a draft, or publish it.
+`docs/publishing.md`, step 3, with the post's address on the computer, which answers 200 and shows its title. Say that it's saved as a draft and that only they see it, repeat any question still open, and ask what they want: change something (step 2 again), leave it as a draft, or publish it. When it stays a draft, finish as `docs/publishing.md` says, "When you finish".
 
 ## 4. Publish
 
@@ -67,7 +67,7 @@ A draft needs no OK: it's on GitHub, where only they see it, and nothing of it i
 2. `git diff --name-only origin/main...HEAD` lists only this language's text and its images. Anything else, such as another draft or language, comes out of this branch first.
 3. `docs/publishing.md`, steps 4 to 7: the pull request, the OK, the merge and the test that it's live. A yes given in step 3, after seeing the post, is that OK when only `date` changed since. It's for this post in this language.
 
-**Test:** besides step 7, `git ls-remote origin 'refs/heads/post/<post>/<language>'` prints nothing, because the branch was deleted.
+**Test:** besides step 7, `git ls-remote origin 'refs/heads/post/<post>/<language>'` prints nothing.
 
 If the site has other languages in which this post doesn't exist, offer to translate it: on a yes, read `references/translation.md`. Otherwise, finish as `docs/publishing.md` says, "When you finish".
 
