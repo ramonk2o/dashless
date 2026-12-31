@@ -1,6 +1,6 @@
 # Translating a post
 
-Only a published post is translated, from its text on `origin/main`. Each language is a draft of its own, with its own OK, so with more than one, take them one at a time, in the order they choose.
+A post of the site is translated only once it's published, from its text on `origin/main`. Each language is a draft of its own, with its own OK, so with more than one, take them one at a time, in the order they choose.
 
 1. **Save the draft** as in SKILL.md, step 2, on `post/<post>/<language>`, started from the live version. `<post>` is the folder the post already has.
    - Translate the text, `title`, `description` and `imageAlt`, in the voice of `docs/writing-guide.md`. Add no fact and correct none: a mistake found in the original is told to them.

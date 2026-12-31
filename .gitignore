@@ -22,6 +22,3 @@ Icon?
 
 # Eval results
 evals/**/results/
-
-# Reports of the trigger suites
-evals/results/
