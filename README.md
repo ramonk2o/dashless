@@ -4,14 +4,14 @@ A Claude Code plugin that lets someone who isn't an engineer create and maintain
 
 It's meant for small sites that must be light, fast, cheap and easy to maintain. It leaves out sites that need a CMS, a database or a back-end.
 
-> **Status:** in development, with no version released yet. `setup` creates a site and puts it live, at a free Cloudflare address, and keeps it up to date. `blog` publishes and edits its posts.
+> **Status:** in development, with no version released yet. `setup` creates a site and puts it live, at a free Cloudflare address, and keeps it up to date. `blog` publishes, edits and removes its posts.
 
 ## Skills
 
 | Skill | What it does | State |
 |---|---|---|
 | `setup` | Prepares the Mac, asks about the site, creates it on the computer and, after your OK, puts it live from your own GitHub and Cloudflare accounts. In a site that already exists, it reports what is out of place, updates the site's format and adds translation languages, always on a separate copy that you approve. Only its command starts it: `/dashless:setup`, in an empty folder or in a site's | Ready |
-| `blog` | Takes a post from a text or an idea to the live site: says what it would adjust without changing it, keeps drafts on GitHub, shows the post on the computer, publishes it after your OK and offers its translations. It also opens a post in Claude Docs for you to edit, brings it back and shows what changed. It runs only when you call it: `/dashless:blog` | Ready |
+| `blog` | Takes a post from a text or an idea to the live site: says what it would adjust without changing it, keeps drafts on GitHub, shows the post on the computer, publishes it after your OK and offers its translations. It also opens a post in Claude Docs for you to edit, brings it back and shows what changed. And it takes a post off the site, or discards a draft, after showing what goes. It runs only when you call it: `/dashless:blog` | Ready |
 | `design` | Changes the look, pages and menus | Planned |
 | `seo` | Connects Google Analytics and Google Search Console and checks the site's search files | Planned |
 

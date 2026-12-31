@@ -19,7 +19,7 @@ This is a small static site with a blog, created and maintained through Claude w
 - The site is online once `git ls-remote origin main` shows a version. Until then, a change stays in this folder and nothing is pushed: the site is still being set up, and `/dashless:setup` continues that. Say so instead of improvising a way to publish.
 - Once it's online, every change, however small, follows `docs/publishing.md`: read it before you start.
 - `main` is what goes live: merging into it publishes. Nothing reaches it before the owner sees the change and gives an explicit OK.
-- Posts have a skill of their own, `/dashless:blog`: it reviews a text, keeps drafts, publishes, edits and translates. It runs only when the owner calls it by name. Asked for a post without it, do the work by the rules here and say that it exists.
+- Posts have a skill of their own, `/dashless:blog`: it reviews a text, keeps drafts, publishes, edits, translates and takes posts off the site. It runs only when the owner calls it by name. Asked for a post without it, do the work by the rules here and say that it exists.
 - `npm run dev` opens the site on the computer, and `npx astro dev stop` closes it.
 - To check the whole site, update its format or add a language, the owner runs `/dashless:setup` in this folder.
 - Run `npm run check` after every change. The change is done only when it passes.
@@ -29,7 +29,7 @@ This is a small static site with a blog, created and maintained through Claude w
 
 Any skill can change this site. Where one disagrees with this file, `docs/publishing.md` or `CODING_STANDARDS.md`, these win. In particular, such a skill:
 
-- makes one branch and one pull request per request, or per language of a post, and never commits on `main`;
+- makes one branch and one pull request per request, or per language of a post as `docs/publishing.md` says, and never commits on `main`;
 - adds no test framework, tickets or specs for a site change;
 - loads no fonts or files from other servers;
 - leaves its reports outside this folder;

@@ -1,11 +1,11 @@
 ---
 name: blog
-description: Takes a blog post from a text or an idea to the live site, keeps, lists and publishes drafts, and edits and translates posts. Runs only when the user calls it by name, e.g. '/dashless:blog quero publicar o post a seguir'; a request for a post that doesn't name it isn't a call.
+description: Takes a blog post from a text or an idea to the live site, keeps, lists, publishes and discards drafts, and edits, translates and removes posts. Runs only when the user calls it by name, e.g. '/dashless:blog quero publicar o post a seguir'; a request for a post that doesn't name it isn't a call.
 ---
 
 # Blog
 
-Takes a post, from a text or an idea, to the live site. It keeps drafts on GitHub, shows each one on the computer, publishes it on the person's OK and then offers its translations. It also opens a post or a draft in Claude Docs, for the person to edit, and brings it back. The texts of pages and the look of the site aren't posts: they change as the site's `CLAUDE.md` says.
+Takes a post, from a text or an idea, to the live site. It keeps drafts on GitHub, shows each one on the computer, publishes it on the person's OK and then offers its translations. It also opens a post or a draft in Claude Docs, for the person to edit, and brings it back. And it takes a post off the site, or discards a draft, after showing what goes. The texts of pages and the look of the site aren't posts: they change as the site's `CLAUDE.md` says.
 
 The post is the person's. Say what you would adjust and let them choose: nothing in their text changes on your own judgment. A doubt about a fact or a number is always a question, never a correction.
 
@@ -28,7 +28,7 @@ The person may not be an engineer. Answer in their language, in plain words, and
 | A draft to continue or publish | Find it in Drafts. With the unsaved work settled by `docs/publishing.md`, step 1, switch to its branch, bring GitHub's version of it (`git pull --ff-only`), merge `origin/main` into it and push. If the pull fails because this computer and GitHub hold different versions, show both and let the person choose the text. Then `git merge` the two, keeping the chosen text, so neither is lost; never force the push or reset the branch. If the post is live in another language, the draft is a translation: read `references/translation.md` too. Make the change they ask for, if any, by step 2, and go on to step 3 |
 | A published post to translate | Read `references/translation.md` |
 | A post to edit, a draft they want to edit themselves, or a document they finished editing | Read `references/edit.md` |
-| A published post to take off the site | `docs/publishing.md`, like any other change to the site |
+| A post to take off the site, or a draft to discard | Read `references/remove.md` |
 
 ## 1. Report, changing nothing
 
