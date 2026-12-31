@@ -13,7 +13,8 @@ When it matches both a draft and a published post, a draft of that same post inc
 A draft is a branch `post/<post>/<language>`. Say, before anything:
 - its title, language and last change;
 - that it's a draft, and that deleting it removes it from this computer and from GitHub, so the text may not be recoverable;
-- when the post is published in that language, that the live version stays as it is and only what wasn't published goes.
+- when the post is published in that language, that the live version stays as it is and only what wasn't published goes;
+- when its branch is open with work not saved (`git status --short`), that this work goes too.
 
 Delete it only after their confirmation of this message:
 1. If it has a pull request open, `gh pr close <branch>`.
