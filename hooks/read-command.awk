@@ -281,14 +281,34 @@ function run(W, count,    i, j, word, name, git_folder, text, dir, old) {
         return
       }
   }
-  # The branch of a pull request, which is never main.
-  else if (name == "gh" && W[i] == "pr" && W[i + 1] == "checkout") event("switch", DIR, "", "new", "pull-request")
-  else if (name == "gh" && W[i] == "pr" && W[i + 1] == "merge") merge(W, i + 2, count)
+  else if (name == "gh") gh(W, i, count)
 }
 
-# Every form merges, or turns on a merge that happens later, except help and turning that off.
-function merge(W, i, count) {
-  for (; i <= count && W[i] != "--"; i++) if (W[i] ~ /^(-h|--help|--disable-auto)$/) return
+function gh(W, i, count) {
+  i = gh_options(W, i, count)
+  if (W[i++] != "pr") return
+  i = gh_options(W, i, count)
+  # The branch of a pull request, which is never main.
+  if (W[i] == "checkout") event("switch", DIR, "", "new", "pull-request")
+  else if (W[i] == "merge") merge(W, i + 1, count)
+}
+
+# gh takes options, such as -R or --repo and its repository, before pr and before what follows it.
+function gh_options(W, i, count) {
+  for (; i <= count && W[i] ~ /^-/; i++) if (W[i] == "-R" || W[i] == "--repo") i++
+  return i
+}
+
+# Every form merges, or turns on a merge that happens later, except help and turning that off. The value of
+# an option, such as the text after --body, is skipped: gh merges whatever it says.
+function merge(W, i, count,    word) {
+  for (; i <= count && W[i] != "--"; i++) {
+    word = W[i]
+    if (word ~ /^(-h|--help|--disable-auto)$/) return
+    if (word ~ /^--(body|body-file|subject|author-email|match-head-commit|repo)$/) i++
+    # In letters joined after one -, such as -dt, the last one may take the next word.
+    else if (word ~ /^-[^-]/ && match(word, /[bFtAR]/) && RSTART == length(word)) i++
+  }
   event("merge", DIR, "")
 }
 
