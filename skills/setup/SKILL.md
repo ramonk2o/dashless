@@ -172,4 +172,4 @@ Read `references/live.md` and follow it: GitHub, Cloudflare and the address, the
 
 ## 13. Finish
 
-Read the protection again, as in the test of step 12. Then tell the person the public address, what protects the live version and what doesn't, and how it changes from now on: they ask Claude, see the result, and it goes live only after their OK, which Claude Code asks them to confirm once more, in English, before each publication.
+Read the protection again, as in the test of step 12. Then tell the person the public address, what protects the live version and what doesn't, and how it changes from now on: they ask Claude, or call `/dashless:blog` for a post, see the result, and it goes live only after their OK, which Claude Code asks them to confirm once more, in English, before each publication.
