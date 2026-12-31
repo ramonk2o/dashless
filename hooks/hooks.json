@@ -1,5 +1,5 @@
 {
-  "description": "In a dashless site, stops Claude from pushing straight to main, the live version.",
+  "description": "In a dashless site, stops Claude from pushing straight to main, the live version, and asks the person before a merge publishes.",
   "hooks": {
     "PreToolUse": [
       {

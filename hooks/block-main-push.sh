@@ -1,18 +1,22 @@
 #!/bin/sh
-# In a dashless site, stops Claude from pushing straight to main. Runs before every shell command, in every
-# project, so it leaves at once when there is no push, and says nothing outside a site.
+# In a dashless site, stops Claude from pushing straight to main, and asks the person before a merge publishes.
+# Runs before every shell command, in every project, so it leaves at once when there is no push or merge, and
+# says nothing outside a site.
 #
 # It prevents accidents; it isn't a security barrier. README.md, "Protection of main", says what it can't catch.
 # It uses only what every Mac has (sh and awk), because Node.js, Python and jq may be missing.
 # When it can't run at all, Claude Code goes on with the command.
 
 input=$(cat)
-case $input in *git*push*) ;; *) exit 0 ;; esac
+case $input in *git*push* | *gh*merge*) ;; *) exit 0 ;; esac
 
 decide() { # deny or ask, and the reason, which can't hold quotes, backslashes or line breaks
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"%s","permissionDecisionReason":"%s"}}\n' "$1" "$2"
   exit 0
 }
+
+# Merging is the approved way to publish, so it asks instead of stopping, at every merge, whatever its branch.
+merging='This publishes a change: it merges a pull request into main, and the site goes live with it within a few minutes. Say yes only if you have seen the change and approved it. If you say no, nothing is published and the site stays as it is.'
 
 approved='The approved way: push the changes to another branch, which is a separate copy of the work, open a pull request, which is a request to bring them into main, show the person what will change, and merge it only after their explicit OK. Explain this to the person in their language and in plain words, and do not look for another way to push to main.'
 
@@ -40,6 +44,7 @@ esac
 unit=$(printf '\037') item=$(printf '\036') unknown=$(printf '\002') current=$(printf '\003')
 moved_in='' moved_to=''
 hits=0 # pushes that reach main
+merges=''
 only_branch=yes unclear=''
 
 in_repository() {
@@ -148,7 +153,7 @@ END
 }
 
 while IFS=$unit read -r what folder git_folder a b c d e; do
-  case $what in switch | rename | push) ;; *) continue ;; esac
+  case $what in switch | rename | push | merge) ;; *) continue ;; esac
   case $git_folder in
     */.git | */.git/*) find_site "${git_folder%%/.git*}" || continue ;;
     *) find_site "$folder" || continue ;;
@@ -166,6 +171,7 @@ while IFS=$unit read -r what folder git_folder a b c d e; do
       find_branch
       if [ -z "$a" ] || [ "$a" = "$branch" ]; then moved_in=$site moved_to=$b; fi
       ;;
+    merge) merges=yes ;;
     push)
       push_default=$a mode=$b remove=$c remote=$d refs=$e
       before=$hits
@@ -177,7 +183,10 @@ done <<END
 $events
 END
 
-if [ $hits = 0 ]; then exit 0; fi
+if [ $hits = 0 ]; then
+  if [ -n "$merges" ]; then decide ask "$merging"; fi
+  exit 0
+fi
 
 if [ -n "$unclear" ]; then
   decide deny "dashless stopped this command: it could not tell which branch the push goes to, and it might be main, the version of the site that is live. Nothing was sent. Write the name of the branch in full, such as: git push origin name-of-the-branch. $approved"
@@ -186,7 +195,7 @@ fi
 # main has to reach a new repository once. It can only happen while nothing is there, and the person confirms it.
 folder=$hit_folder git_folder=$hit_git_folder
 if [ $hits = 1 ] && [ $only_branch = yes ] && is_empty "$hit_remote"; then
-  decide ask 'This sends the first version of the site to its online repository, which is still empty. It goes to main, the version that is live or will be once the site is connected. Say yes only if you have approved this version. From then on, dashless stops any push straight to main.'
+  decide ask "This sends the first version of the site to its online repository, which is still empty. It goes to main, the version that is live or will be once the site is connected. Say yes only if you have approved this version. From then on, dashless stops any push straight to main.${merges:+ The same command also merges a pull request: $merging}"
 fi
 
 decide deny "dashless stopped this command: it would send changes straight to main, the version of the site that is live, skipping the step where the person sees them and approves. Nothing was sent. $approved"
