@@ -38,7 +38,7 @@
   --leading-body: 1.625;
   --leading-heading: 1.25;
 
-  --spacing: 0.25rem; /* Tailwind's step, which numbers such as mt-4 multiply. Prefer the names below. */
+  --spacing: 0.25rem; /* Tailwind's own step. The code uses the names below, never a number such as mt-4. */
   --spacing-gutter: 1rem; /* between the content and the edge of the screen */
   --spacing-header: 1rem; /* above and below, inside the header */
   --spacing-footer: 1.5rem; /* the same, inside the footer */

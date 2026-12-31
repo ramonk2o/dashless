@@ -123,6 +123,8 @@ export function checkLook(files, { theme, free = [], problem }) {
       classes(text, at);
       variables(text, at);
       if (/^class/i.test(name)) return;
+      // Tags written inside a string.
+      for (const match of text.matchAll(/\bstyle=("|')(.*?)\1/gs)) css(match[2], at + match.index + 7);
       const whole = text.trim();
       const paints = PAINTS.test(name);
       // Loose in a sentence, "#123" and "red" are words. In something written as CSS, they are colors.

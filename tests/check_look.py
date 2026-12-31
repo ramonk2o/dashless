@@ -43,6 +43,7 @@ const kind = 'red';
 <a href="#add">Red, white and #fff in a text, rgb(1, 2, 3) too</a>
 <a href={'#decade'} id="cafe" title="#fff">It's the "red" one</a>
 <!-- <p style="color: red"> -->
+<Fragment set:html={`<b style="color:red">Red</b>`} />@@
 <meta name="theme-color" content="#1d4ed8" />@@
 {items.map((item) => (
   <li class="bg-red-500">It's {item > 2 ? 'red' : 'blue'}</li>@@
