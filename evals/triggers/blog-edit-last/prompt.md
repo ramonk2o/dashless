@@ -5,4 +5,4 @@ max_turns: 4
 allowed_tools: [Skill]
 ---
 
-/dashless:blog Queria editar o último post
+Pela dashless:blog: queria editar o último post
