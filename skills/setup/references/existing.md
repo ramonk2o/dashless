@@ -64,13 +64,14 @@ Every change is made on a branch, a separate copy of the work, so the way back i
 
 ## The approval
 
-**Online:** the site's `docs/publishing.md`, from step 3 to "When you finish". If the publication fails at "Publish to Cloudflare", fix it as in `live.md`, step 11, "Follow it".
+**Online:** the site's `docs/publishing.md`, steps 3 to 7. If the publication fails at "Publish to Cloudflare", fix it as in `live.md`, step 11, "Follow it".
 
 **Never published:**
 
 1. With `npm run check` passing and everything committed, open the site on the computer (`npm run dev`) and show the person what changed, from `git diff main...HEAD`: in plain words, and in full for anything in their texts and look.
 2. Ask whether to approve. Wait for an explicit OK given after seeing the changes.
 3. **On the OK:** `git switch main`, `git merge --no-ff <branch>` and `git branch -d <branch>`. Say that the site is still only on this computer. To go back later, `git revert -m 1 <merge commit>`, on a branch, by this same way.
-4. Last, "When you finish" in the site's `docs/publishing.md`.
 
 **On a no,** in both: `main` stays as it was and the branch is kept, so running setup again continues from it. Delete it only if the person asks.
+
+**Last,** in both and whatever the answer: "When you finish" in the site's `docs/publishing.md`.
