@@ -42,7 +42,7 @@ If the site was never published, offer to put it live. On a yes, write `.dashles
 
 ## On a branch
 
-Every change is made on a branch, a separate copy of the work, so the way back is always there. What an interrupted step left unsaved on this same branch is part of the change: go on from it.
+Every change is made on a branch, a separate copy of the work, so the way back is always there.
 
 **Online:** follow the site's `docs/publishing.md`, step 1. If the site lacks that file, use the one in `${CLAUDE_PLUGIN_ROOT}/shared/template/docs/` and offer to bring it back.
 
@@ -56,7 +56,7 @@ Every change is made on a branch, a separate copy of the work, so the way back i
      ```
 
      Tell the person that it stays on this computer.
-   - **On another branch:** show the person what it is. They choose: save it on a branch of its own, with a commit, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
+   - **On another branch:** what an interrupted step left on this change's own branch is part of it: go on from it. For anything else, show the person what it is. They choose: save it on a branch of its own, with a commit, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
 2. **Who signs the commits:** when `git config --local user.email` is empty, every commit and merge takes the same two `-c`, because the computer's own setting may hold the person's private email.
 3. **The branch,** remembering which one the person was on: `git switch -c <branch> main`.
 
