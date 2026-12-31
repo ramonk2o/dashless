@@ -1,11 +1,11 @@
 ---
 name: blog
-description: Takes a blog post from a text or an idea to the live site, keeps, lists and publishes drafts, and translates posts. Runs only when the user calls it by name, e.g. '/dashless:blog quero publicar o post a seguir'; a request for a post that doesn't name it isn't a call.
+description: Takes a blog post from a text or an idea to the live site, keeps, lists and publishes drafts, and edits and translates posts. Runs only when the user calls it by name, e.g. '/dashless:blog quero publicar o post a seguir'; a request for a post that doesn't name it isn't a call.
 ---
 
 # Blog
 
-Takes a post, from a text or an idea, to the live site. It keeps drafts on GitHub, shows each one on the computer, publishes it on the person's OK and then offers its translations. The texts of pages and the look of the site aren't posts: they change as the site's `CLAUDE.md` says.
+Takes a post, from a text or an idea, to the live site. It keeps drafts on GitHub, shows each one on the computer, publishes it on the person's OK and then offers its translations. It also opens a post or a draft in Claude Docs, for the person to edit, and brings it back. The texts of pages and the look of the site aren't posts: they change as the site's `CLAUDE.md` says.
 
 The post is the person's. Say what you would adjust and let them choose: nothing in their text changes on your own judgment. A doubt about a fact or a number is always a question, never a correction.
 
@@ -27,7 +27,8 @@ The person may not be an engineer. Answer in their language, in plain words, and
 | A question about their drafts | Drafts, below |
 | A draft to continue or publish | Find it in Drafts. With the unsaved work settled by `docs/publishing.md`, step 1, switch to its branch, bring GitHub's version of it (`git pull --ff-only`), merge `origin/main` into it and push. If the pull fails because this computer and GitHub hold different versions, show both and let the person choose the text. Then `git merge` the two, keeping the chosen text, so neither is lost; never force the push or reset the branch. If the post is live in another language, the draft is a translation: read `references/translation.md` too. Make the change they ask for, if any, by step 2, and go on to step 3 |
 | A published post to translate | Read `references/translation.md` |
-| A published post to change or take off the site | `docs/publishing.md`, like any other change to the site |
+| A post to edit, a draft they want to edit themselves, or a document they finished editing | Read `references/edit.md` |
+| A published post to take off the site | `docs/publishing.md`, like any other change to the site |
 
 ## 1. Report, changing nothing
 
@@ -42,9 +43,10 @@ Leave out a group with nothing to say. If the text is in a language the site doe
 
 End with the address the post would have and the choice, and wait for it:
 - **the corrected version:** every item above, or the ones they pick. An unanswered question changes nothing in the text;
+- **the corrected version, to edit in Claude Docs,** when the session has it and the site is online: every correction already made, and each open question as a comment there. Step 2 saves it as a draft, then `references/edit.md`, from step 2 on;
 - **the text as they sent it:** not a word or punctuation mark changes. Only the Markdown it needs to look as they sent it is added.
 
-In both, a title or description you proposed waits for their OK.
+In all of them, a title or description you proposed waits for their OK.
 
 ## 2. Save the draft
 
@@ -63,13 +65,13 @@ A draft needs no OK: it's on GitHub, where only they see it, and nothing of it i
 
 ## 4. Publish
 
-1. A post that was never published takes the day's date: change `date` if it isn't today, commit and push. If the OK comes on another day, do it again before merging, and wait for the check again.
+1. A post that was never published takes the day's date: change `date` if it isn't today, commit and push. An edited one keeps `date`; if `references/edit.md`, step 4, gave it a new `updated`, that is what takes the day's date. If the OK comes on another day, do it again before merging, and wait for the check again.
 2. `git diff --name-only origin/main...HEAD` lists only this language's text and its images. Anything else, such as another draft or language, comes out of this branch first.
-3. `docs/publishing.md`, steps 4 to 7: the pull request, the OK, the merge and the test that it's live. A yes given in step 3, after seeing the post, is that OK when only `date` changed since. It's for this post in this language.
+3. `docs/publishing.md`, steps 4 to 7: the pull request, the OK, the merge and the test that it's live. A yes given in step 3, after seeing the post, is that OK when only that date changed since. It's for this post in this language.
 
 **Test:** besides step 7, `git ls-remote origin 'refs/heads/post/<post>/<language>'` prints nothing.
 
-If the site has other languages in which this post doesn't exist, offer to translate it: on a yes, read `references/translation.md`. Otherwise, finish as `docs/publishing.md` says, "When you finish".
+If the site has other languages in which this post doesn't exist, offer to translate it: on a yes, read `references/translation.md`. After an edit, offer to update the languages that fell behind (`references/edit.md`, step 5). Otherwise, finish as `docs/publishing.md` says, "When you finish".
 
 ## Drafts
 

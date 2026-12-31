@@ -12,3 +12,11 @@ A post of the site is translated only once it's published, from its text on `ori
 3. **Publish it** as in step 4, if they approve it. Without an OK, it stays a draft.
 
 **Test:** on the live post, the language switch leads to the translation, and back.
+
+## Updating a translation
+
+When the post changed and its translation fell behind:
+
+1. On `post/<post>/<language>`, started from the live version or, for a translation that is still a draft, the branch it already has, change only the passages that correspond to what changed in the post. The rest of the translation stays, with what was adapted in it.
+2. In a published translation, `date` stays and `updated` follows the rule in `edit.md`, step 4. A new image that is already in the folder is used as it is, with its description translated.
+3. Show it and publish it as above, each language with its own OK. A draft stays a draft until they ask to publish it.
