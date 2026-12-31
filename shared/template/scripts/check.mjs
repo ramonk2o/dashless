@@ -1,10 +1,11 @@
-// The site's check: folders, languages, required fields, types, static output, links and sitemap.
+// The site's check: folders, languages, required fields, colors and fonts, types, static output, links and sitemap.
 // It names every problem it finds and exits with 1. It never changes the site's own files.
 // With --live, as GitHub runs it before publishing, a setting that is still the template's is a problem too.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkLook } from './check-look.mjs';
 
 // The site's structure. An approved exception is added here, with its reason in docs/adr/.
 const ROOT_FOLDERS = ['.dashless', 'dist', 'docs', 'node_modules', 'public', 'scripts', 'src'];
@@ -12,6 +13,9 @@ const SRC_FOLDERS = ['components', 'content', 'i18n', 'layouts', 'pages'];
 const SRC_FILES = ['content.config.ts'];
 const CONTENT_FOLDERS = ['pages', 'posts'];
 const REQUIRED = ['.dashless/format.json', '.github/workflows/publish.yml', 'CLAUDE.md', 'CODING_STANDARDS.md', 'docs/adr', 'docs/publishing.md', 'docs/site.md', 'docs/writing-guide.md', 'src/components', 'src/content/pages', 'src/content/posts', 'src/i18n', 'src/layouts', 'src/pages'];
+// The only file with colors and fonts, and the files that may have colors of their own.
+const THEME = 'src/layouts/theme.css';
+const OWN_COLORS = [];
 const IMAGES = ['.avif', '.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp'];
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LANGUAGE = /^[a-z]{2,3}(-[a-z0-9]{2,8})*$/;
@@ -103,7 +107,7 @@ function pendingSettings() {
 // ---------------------------------------------------------------- folders
 
 function checkFolders() {
-  for (const path of REQUIRED) if (!existsSync(path)) problem(`${path}: is missing`);
+  for (const path of [...REQUIRED, THEME]) if (!existsSync(path)) problem(`${path}: is missing`);
 
   for (const entry of list('.')) {
     if (entry.isDirectory() && !ROOT_FOLDERS.includes(entry.name)) {
@@ -205,6 +209,15 @@ function checkContent(languages) {
       }
     }
   }
+}
+
+// ---------------------------------------------------------------- colors and fonts
+
+function checkColors() {
+  if (!existsSync(THEME)) return;
+  const files = ['src', 'public'].flatMap((folder) => filesIn(folder).map((file) => `${folder}/${file}`.replaceAll('\\', '/')));
+  const written = files.filter((file) => /\.(?:astro|css|html|md|[cm]?[jt]sx?)$/.test(file));
+  checkLook(['astro.config.mjs', ...written].filter((file) => existsSync(file)), { theme: THEME, free: OWN_COLORS, problem });
 }
 
 // ---------------------------------------------------------------- static output
@@ -337,6 +350,7 @@ function parse(source) {
 const languages = checkSettings();
 checkFolders();
 if (languages.length > 0) checkContent(languages);
+checkColors();
 checkStaticSource();
 if (live && problems.length === 0) for (const text of pendingSettings()) problem(text);
 finish();

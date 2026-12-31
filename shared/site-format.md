@@ -12,18 +12,18 @@ Every dashless site has the structure below. `shared/template/` is a complete, n
 | `src/content/pages/<page>/<language>.md` | A page, in the same way. `home` is the home page |
 | `src/i18n/<language>.json` | The site's name and description, the menu, the buttons and the blog's title in that language |
 | `src/i18n/index.ts` | Languages, addresses and links between translations. Every address in the code comes from it |
-| `src/components/` | Pieces of page: header, footer, language switch, post list |
-| `src/layouts/` | `Base.astro`, the frame of every page and its search and sharing tags; `theme.css`, the only place for colors, fonts and spacing |
+| `src/components/` | Pieces of page: button, card, header, footer, language switch, post list. `CODING_STANDARDS.md` lists what each is for |
+| `src/layouts/` | `Base.astro`, the frame of every page and its search and sharing tags; `theme.css`, the only place for colors, fonts, spacing and corners, each named by its role |
 | `src/pages/` | The site's addresses. `[...language]/` serves every language with the same files |
 | `src/content.config.ts` | The fields of posts, pages and `src/i18n/` files |
 | `public/` | Files published as they are. `_redirects` leads old addresses to new ones, one per line: `/old/ /new/ 301` |
 | `CLAUDE.md` | What the site is, its stack, how to work in it and where each rule lives. Short |
-| `CODING_STANDARDS.md` | How the site's code is written |
+| `CODING_STANDARDS.md` | How the site's code is written, and its components |
 | `docs/` | `site.md`, the site description; `writing-guide.md`; `publishing.md`, the way from a request to the live site, the same in every site; `adr/`, one numbered file per decision about how the site is built. Not published |
 | `.dashless/format.json` | The number of the format the site follows. `.dashless/` also holds setup's progress and tutorials, which stay on the computer |
 | `site.config.json` | The site's address, languages and contact |
 | `wrangler.json` | What Cloudflare publishes. `name` is the site's name there |
-| `scripts/` | `check.mjs`, the check |
+| `scripts/` | `check.mjs`, the check, and `check-look.mjs`, its part for colors and fonts |
 | `.github/workflows/publish.yml` | What GitHub runs: the check, on every pull request and on `main`, and then, only on `main`, the publication on Cloudflare |
 
 A site with one language has the same structure.
@@ -63,8 +63,10 @@ A post has no draft field: what isn't on `main` isn't published.
 
 - `npm ci` installs the exact versions in `package-lock.json`.
 - `npm run dev` opens the site on the computer. When Claude runs it, it stays on in the background until `npx astro dev stop`.
-- `npm run check` is the one check, the same on the computer and before a deploy. It covers folders, loose texts, languages, required fields, static output, links between the site's own pages, redirects and the sitemap. It names each problem and exits with 1, or leaves the site built in `dist/`. A passing check still lists the template's settings that must change before the site goes live. `npm run check -- --live`, which GitHub runs before publishing, fails on them. Links to other sites aren't checked.
+- `npm run check` is the one check, the same on the computer and before a deploy. It covers folders, loose texts, languages, required fields, colors outside `theme.css`, fonts from other servers, static output, links between the site's own pages, redirects and the sitemap. It names each problem and exits with 1, or leaves the site built in `dist/`. A passing check still lists the template's settings that must change before the site goes live. `npm run check -- --live`, which GitHub runs before publishing, fails on them. Links to other sites aren't checked.
 
 The sitemap is built with the site, as `sitemap-index.xml`, and never edited. `/sitemap.xml` leads to it.
 
-An approved exception to the structure changes the lists at the top of `check.mjs`, with its reason in `docs/adr/`.
+The check of colors and fonts reads the site's code, the tags inside a text, and what `public/` publishes as pages or styles. It leaves alone images, `src/i18n/`, and what a text says or shows as a sample of code.
+
+An approved exception changes the lists at the top of `check.mjs`, with its reason in `docs/adr/`.

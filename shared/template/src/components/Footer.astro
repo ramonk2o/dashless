@@ -11,8 +11,8 @@ const { site, text } = await textsOf(language);
 const { email, whatsapp } = config.contact;
 ---
 
-<footer class="border-t border-border bg-surface text-sm text-muted">
-  <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-6 gap-y-3 px-4 py-6">
+<footer class="border-t border-border bg-surface text-small text-muted">
+  <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-bar-x gap-y-bar-y px-gutter py-footer">
     <p class="mr-auto">{site.name}</p>
     {(email || whatsapp) && <p>{text.contact}:</p>}
     {email && <a href={`mailto:${email}`}>{text.email}</a>}

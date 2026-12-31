@@ -13,7 +13,7 @@ interface Props {
   /** Shown in full as the page's title, without the site's name after it. */
   fullTitle?: boolean;
   type?: 'website' | 'article';
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string } | undefined;
   structuredData?: Record<string, unknown>;
 }
 
@@ -56,9 +56,9 @@ const mainVersion = translations[mainLanguage];
     }
   </head>
   <body class="flex min-h-screen flex-col">
-    <a href="#content" class="sr-only focus:not-sr-only focus:p-4">{text.skipToContent}</a>
+    <a href="#content" class="sr-only focus:not-sr-only focus:p-gutter">{text.skipToContent}</a>
     <Header language={language} translations={translations} />
-    <main id="content" tabindex="-1" class="mx-auto w-full max-w-content grow px-4 py-10 outline-none">
+    <main id="content" tabindex="-1" class="mx-auto w-full max-w-content grow px-gutter py-page outline-none">
       <slot />
     </main>
     <Footer language={language} />

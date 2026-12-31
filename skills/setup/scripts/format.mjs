@@ -19,7 +19,7 @@ const NUMBER = '.dashless/format.json';
 // What holds the structure. Texts, look, settings and pages are the person's, so they aren't compared.
 const STRUCTURE = [
   '.github/workflows/publish.yml', '.gitignore', '.npmrc', '.nvmrc', 'astro.config.mjs', 'docs/publishing.md', 'package.json',
-  'scripts/check.mjs', 'src/content.config.ts', 'src/i18n/index.ts', 'tsconfig.json',
+  'scripts/check-look.mjs', 'scripts/check.mjs', 'src/content.config.ts', 'src/i18n/index.ts', 'tsconfig.json',
 ];
 
 const MEANING = {

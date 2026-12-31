@@ -130,7 +130,7 @@ def sample(plugin):
     os.makedirs(f"{template}/src/styles")
     os.rename(f"{template}/src/layouts/theme.css", f"{template}/src/styles/theme.css")
     edit("src/layouts/Base.astro", ("'./theme.css'", "'../styles/theme.css'"))
-    edit("scripts/check.mjs", ("'layouts', 'pages']", "'layouts', 'pages', 'styles']"), ("'src/pages']", "'src/pages', 'src/styles/theme.css']"))
+    edit("scripts/check.mjs", ("'layouts', 'pages']", "'layouts', 'pages', 'styles']"), ("'src/layouts/theme.css'", "'src/styles/theme.css'"))
     for path in ("CLAUDE.md", "CODING_STANDARDS.md"):
         edit(path, ("src/layouts/theme.css", "src/styles/theme.css"))
     release(first + 1, earlier, "# Format %d\n\n## What changes\n\nThe file with the colors, fonts and spacing gets a folder of its own, `src/styles/`, so it's easier to find. The site looks the same.\n\n## By hand\n\nNothing.\n" % (first + 1),
@@ -141,10 +141,10 @@ def sample(plugin):
     edit("src/components/Footer.astro", ("{text.rss}</a>\n", "{text.rss}</a>\n    <a href=\"#top\">{text.backToTop}</a>\n"))
     edit("src/content.config.ts", ("      backToHome: line,\n", "      backToHome: line,\n      backToTop: line,\n"))
     edit("src/i18n/en.json", ('"backToHome": "Go to the home page"', '"backToHome": "Go to the home page",\n    "backToTop": "Back to the top"'))
-    edit("src/styles/theme.css", ("  --radius-image: 0.5rem;\n", "  --radius-image: 0.5rem;\n  --radius-button: 0.25rem;\n"))
+    edit("src/styles/theme.css", ("  --radius-image: 0.5rem;\n", "  --radius-image: 0.5rem;\n  --radius-field: 0.25rem;\n"))
     os.remove(f"{template}/docs/README.md")
     write(template, {"public/humans.txt": "Made with dashless.\n"})
-    release(first + 2, earlier, "# Format %d\n\n## What changes\n\nEvery page gets a link at the end that goes back to its top. The look gets a value for the corners of buttons, not used yet. `docs/README.md` leaves, because `CLAUDE.md` already says the same.\n\n## By hand\n\nIn every `src/i18n/<language>.json`, add `backToTop` at the end of `text`: what the link says, such as \"Back to the top\".\n" % (first + 2))
+    release(first + 2, earlier, "# Format %d\n\n## What changes\n\nEvery page gets a link at the end that goes back to its top. The look gets a value for the corners of form fields, not used yet. `docs/README.md` leaves, because `CLAUDE.md` already says the same.\n\n## By hand\n\nIn every `src/i18n/<language>.json`, add `backToTop` at the end of `text`: what the link says, such as \"Back to the top\".\n" % (first + 2))
 
     path = f"{plugin}/shared/site-format.md"
     with open(path) as file:
@@ -221,7 +221,7 @@ def test(folder):
     now = {path: content.decode(errors="replace") for path, content in files(changed).items()}
     check("src/layouts/theme.css" not in now, "the moved look is still in the old place")
     look = now.get("src/styles/theme.css", "")
-    check("#b91c1c" in look and "--radius-button" in look, "the person's color or the new value was lost in the move")
+    check("#b91c1c" in look and "--radius-field" in look, "the person's color or the new value was lost in the move")
     check("# Blue Door" in now["CLAUDE.md"] and "src/styles/theme.css" in now["CLAUDE.md"], "CLAUDE.md wasn't merged")
     for path in ("scripts/check.mjs", "docs/README.md", "public/humans.txt", "src/components/Footer.astro"):
         check(now.get(path) == theirs[path], f"{path}: the person's file was changed")

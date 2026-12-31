@@ -41,6 +41,6 @@ Any skill can change this site. Where one disagrees with this file, `docs/publis
 | `docs/publishing.md` | The way from a request to the live site, and how to undo a change | any change |
 | `docs/site.md` | What the site is for, who reads it, its languages and pages | deciding what goes in it |
 | `docs/writing-guide.md` | The voice and the writing rules | writing or changing a text |
-| `CODING_STANDARDS.md` | Where each kind of code goes and how it's written | changing anything besides texts |
+| `CODING_STANDARDS.md` | Where each kind of code goes, which components exist and how code is written | changing anything besides texts |
 | `docs/adr/` | Why the site is built this way | changing the structure or a piece of the stack |
 | `.dashless/` | The number of the site's format | never edited by hand |
