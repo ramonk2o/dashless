@@ -1,6 +1,12 @@
 # Publishing a change
 
-The way from a request to the live site, for whoever makes the change: a skill, or Claude without one. It's for a site that is online; `CLAUDE.md` says how to tell. Each request gets one branch and one pull request.
+The way from a request to the live site, for whoever makes the change: a skill, or Claude without one. It's for a site that is online; `CLAUDE.md` says how to tell. Each request gets one branch and one pull request, and each language of a post its own.
+
+If `gh`, `node` or `npm` isn't found, it may be installed where this session doesn't look. Start each command with this and, if it still isn't found, the owner runs `/dashless:setup`, which installs what is missing:
+
+```
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin:/opt/homebrew/opt/node@26/bin:/usr/local/opt/node@26/bin:$HOME/.local/bin"
+```
 
 ## 1. Start from the live version
 
@@ -13,7 +19,7 @@ The way from a request to the live site, for whoever makes the change: a skill, 
 2. `git fetch origin`. Then `git status --short` shows work that isn't saved, and `git log origin/main..main` shows commits that exist only on this computer's `main`. Work left unsaved on this request's own branch, by a change that stopped halfway, is part of the change: go on from it. If there is anything else, show the owner what it is. They choose: save it on a branch of its own, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
    - **Work that isn't saved:** on `main`, `git switch -c <name>` and a commit; on another branch, a commit right there.
    - **Commits on `main`:** `git branch <name> main` keeps them. Once that branch exists, `git switch main` and `git reset --keep origin/main` bring `main` back to the live version.
-3. Remember which branch is open, then `git switch --no-track -c <branch> origin/main`. A branch is a separate copy of the work: the live site stays as it is. If this request already has a branch, go on with it and, once its work is committed, merge `origin/main` into it.
+3. Remember which branch is open, then `git switch --no-track -c <branch> origin/main`. A branch is a separate copy of the work: the live site stays as it is. For a post, `<branch>` is `post/<post>/<language>`, with that language alone: a post in two languages is two changes, one after the other, each with its own pull request and OK. If this request already has a branch, go on with it and, once its work is committed, merge `origin/main` into it.
 
 ## 2. Change and check
 
@@ -33,7 +39,7 @@ gh pr create --base main --head <branch> --title "<what changes>" --body "<the s
 gh pr checks <branch> --watch
 ```
 
-The check may take a minute to appear. If it fails, fix it on the branch and show what the fix changed.
+If the branch already has a pull request open, the push updates it: don't create another. The check may take a minute to appear. If it fails, fix it on the branch and show what the fix changed.
 
 ## 5. Ask for the OK
 
