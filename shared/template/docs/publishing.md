@@ -43,7 +43,9 @@ On a no, `main` stays as it was. Close the pull request with `gh pr close <branc
 
 ## 6. Publish
 
-Tell the owner that Claude Code will now ask them to confirm, in English, saying that this publishes the change, and that they choose yes to publish it. Then run `gh pr merge <branch> --merge --delete-branch` as a command of its own. If they say no there, treat it as the no in step 5. Then `git switch main` and `git pull --ff-only`.
+Tell the owner that Claude Code will now ask them to confirm, in English, saying that this publishes the change, and that they choose yes to publish it. Then run `gh pr merge <branch> --merge --delete-branch` as a command of its own. Once it's merged, `git switch main` and `git pull --ff-only`.
+
+If the merge is refused there, nothing was published. Say so, don't merge another way, and ask whether they still want to publish: on a yes, run it again; otherwise, it's the no in step 5.
 
 ## 7. Confirm that it's live
 
