@@ -57,6 +57,8 @@ Between two lines of `---` at the top of each text. An unknown field stops the b
 | `image` (`cover.jpg`, a file beside the text), with `imageAlt` saying what it shows. It appears at the top of the post and when the post is shared | optional | — |
 | `address` (`my-post`, without slashes) | optional | optional |
 
+The images beside a text are `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` or `.svg`.
+
 A post has no draft field: what isn't on `main` isn't published.
 
 ## Commands

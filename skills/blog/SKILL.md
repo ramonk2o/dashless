@@ -27,7 +27,7 @@ The person may not be an engineer. Answer in their language, in plain words, and
 | A question about their drafts | Drafts, below |
 | A draft to continue or publish | Find it in Drafts. With the unsaved work settled by `docs/publishing.md`, step 1, switch to its branch, bring GitHub's version of it (`git pull --ff-only`), merge `origin/main` into it and push. If the pull fails because this computer and GitHub hold different versions, show both and let the person choose the text. Then `git merge` the two, keeping the chosen text, so neither is lost; never force the push or reset the branch. If the post is live in another language, the draft is a translation: read `references/translation.md` too. Make the change they ask for, if any, by step 2, and go on to step 3 |
 | A published post to translate | Read `references/translation.md` |
-| A post or a draft to edit, or a document they finished editing | Read `references/edit.md` |
+| A post to edit, a draft they want to edit themselves, or a document they finished editing | Read `references/edit.md` |
 | A published post to take off the site | `docs/publishing.md`, like any other change to the site |
 
 ## 1. Report, changing nothing
