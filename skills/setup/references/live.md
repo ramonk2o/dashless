@@ -101,7 +101,7 @@ If `git ls-remote origin` already shows `main`, the version was sent before: go 
 
    If it fails, find the cause and run it again. If dashless blocks it, the repository isn't empty or didn't answer. Run `git ls-remote origin`: if it fails, fix the sign-in or the connection and push again; if it lists something, see what is there with the person.
 
-**Follow it.** `gh run list --branch main --limit 1` gives the run, which may take a minute to appear; `gh run watch <id> --exit-status` waits for it. If it fails, `gh run view <id> --log-failed` says where:
+**Follow it.** `gh run list --branch main --commit "$(git rev-parse origin/main)"` gives the run, which may take a minute to appear; `gh run watch <id> --exit-status` waits for it. If it fails, `gh run view <id> --log-failed` says where:
 - **At "Publish to Cloudflare", because of the token, its permission or the account:** replace the token (step 10) or store the Account ID again (step 9), then `gh run rerun <id> --failed`.
 - **At the check or anything else in the site:** nothing was published. Fix it as a change of its own, by the site's `docs/publishing.md`, steps 1 to 6. Its merge starts a new run: follow it here again.
 

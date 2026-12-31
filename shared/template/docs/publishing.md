@@ -11,7 +11,7 @@ The way from a request to the live site, for whoever makes the change: a skill, 
    git config --local user.email "$(gh api user --jq '"\(.id)+\(.login)@users.noreply.github.com"')"
    ```
 2. `git fetch origin`. Then `git status --short` shows work that isn't saved, and `git log origin/main..main` shows commits that exist only on this computer's `main`. Work left unsaved on this request's own branch, by a change that stopped halfway, is part of the change: go on from it. If there is anything else, show the owner what it is. They choose: save it on a branch of its own, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
-   - **Work that isn't saved:** `git switch -c <name>` and a commit.
+   - **Work that isn't saved:** on `main`, `git switch -c <name>` and a commit; on another branch, a commit right there.
    - **Commits on `main`:** `git branch <name> main` keeps them. Once that branch exists, `git switch main` and `git reset --keep origin/main` bring `main` back to the live version.
 3. Remember which branch is open, then `git switch --no-track -c <branch> origin/main`. A branch is a separate copy of the work: the live site stays as it is. If this request already has a branch, go on with it and, once its work is committed, merge `origin/main` into it.
 
