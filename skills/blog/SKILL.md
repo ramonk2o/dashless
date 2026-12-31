@@ -25,7 +25,7 @@ The person may not be an engineer. Answer in their language, in plain words, and
 | A text | Step 1 |
 | An idea | Ask for the facts it can't do without. Write the text by the writing guide, with only what they gave, and show it with a title, a description and the questions still open. Once they accept it, step 2 |
 | A question about their drafts | Drafts, below |
-| A draft to continue or publish | Find it in Drafts. With the unsaved work settled by `docs/publishing.md`, step 1, switch to its branch, bring GitHub's version of it (`git pull --ff-only`), merge `origin/main` into it and push. If the pull fails because this computer and GitHub hold different versions, show both and let the person choose before the merge. If the post is live in another language, the draft is a translation: read `references/translation.md` too. Make the change they ask for, if any, by step 2, and go on to step 3 |
+| A draft to continue or publish | Find it in Drafts. With the unsaved work settled by `docs/publishing.md`, step 1, switch to its branch, bring GitHub's version of it (`git pull --ff-only`), merge `origin/main` into it and push. If the pull fails because this computer and GitHub hold different versions, show both and let the person choose the text. Then `git merge` the two, keeping the chosen text, so neither is lost; never force the push or reset the branch. If the post is live in another language, the draft is a translation: read `references/translation.md` too. Make the change they ask for, if any, by step 2, and go on to step 3 |
 | A published post to translate | Read `references/translation.md` |
 | A published post to change or take off the site | `docs/publishing.md`, like any other change to the site |
 
@@ -38,7 +38,7 @@ Answer with what you would adjust, each item with the passage, what it would bec
 - **Facts and numbers:** the questions only they can answer.
 - **Search basics:** the title, the description, section titles that don't say what comes next, and links to posts of the site (on `origin/main`) on the same subject. These are advice, except for a missing title or description, which stops the publication: propose one.
 
-Leave out a group with nothing to say. If the text is in a language the site doesn't have, say it first: `/dashless:setup` can add the language, or you translate the version they choose into one the site has, adding no fact, and show it; once they accept it, it's the post, in step 2.
+Leave out a group with nothing to say. If the text is in a language the site doesn't have, say it first: `/dashless:setup` can add the language, or you translate the version they choose into the site's language they choose, adding no fact, and show it; once they accept it, it's the post, in step 2.
 
 End with the address the post would have and the choice, and wait for it:
 - **the corrected version:** every item above, or the ones they pick. An unanswered question changes nothing in the text;
