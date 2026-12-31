@@ -129,7 +129,7 @@ Follow `${CLAUDE_PLUGIN_ROOT}/shared/site-format.md`, Languages and addresses, "
 - **`CLAUDE.md`:** the name and the sentence at the top. Keep the rest.
 - **`docs/site.md` and `docs/writing-guide.md`:** fill in every section in the person's language, headings included, because they're for the person to read and correct.
 
-`CODING_STANDARDS.md` and `docs/adr/` stay as copied.
+`CODING_STANDARDS.md`, `docs/publishing.md` and `docs/adr/` stay as copied.
 
 Write the pages as short, finished texts in the chosen tone. Use only facts the person gave: with few of them, a page is two or three sentences. List what is missing for them at the end, instead of inventing it or leaving a gap on the page.
 

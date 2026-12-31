@@ -19,7 +19,7 @@ Every dashless site has the structure below. `shared/template/` is a complete, n
 | `public/` | Files published as they are. `_redirects` leads old addresses to new ones, one per line: `/old/ /new/ 301` |
 | `CLAUDE.md` | What the site is, its stack, how to work in it and where each rule lives. Short |
 | `CODING_STANDARDS.md` | How the site's code is written |
-| `docs/` | `site.md`, the site description; `writing-guide.md`; `adr/`, one numbered file per decision about how the site is built. Not published |
+| `docs/` | `site.md`, the site description; `writing-guide.md`; `publishing.md`, the way from a request to the live site, the same in every site; `adr/`, one numbered file per decision about how the site is built. Not published |
 | `.dashless/format.json` | The number of the format the site follows. `.dashless/` also holds setup's progress and tutorials, which stay on the computer |
 | `site.config.json` | The site's address, languages and contact |
 | `wrangler.json` | What Cloudflare publishes. `name` is the site's name there |

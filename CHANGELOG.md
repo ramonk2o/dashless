@@ -17,4 +17,5 @@ applied to how the skills behave.
 - setup: adds a translation language to a site, keeping every address it already has.
 - Every site publishes itself when `main` changes, after passing the check. A site that fails it, or still has the template's settings, isn't published and the live one stays up.
 - Every site has its own instructions: a short `CLAUDE.md`, `CODING_STANDARDS.md`, a site description, a writing guide and the decisions behind how it's built. The check stops a site that lacks one of them.
+- Every site carries its publishing steps, in `docs/publishing.md`, and rules for skills from other plugins. Whichever skill changes the site shows you the change, asks for your OK, confirms that it's live and knows how to undo it.
 - In a dashless site, Claude can't push straight to `main`, the live version: the push is stopped with an explanation of the approved way. Only the first push, to a repository that is still empty, goes ahead, after you confirm it. Other projects aren't affected. It prevents accidents and isn't a security barrier; the README says what it can't catch.

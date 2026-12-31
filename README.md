@@ -11,14 +11,15 @@ It's meant for small sites that must be light, fast, cheap and easy to maintain.
 | Skill | What it does | State |
 |---|---|---|
 | `setup` | Prepares the Mac, asks about the site, creates it on the computer and, after your OK, puts it live from your own GitHub and Cloudflare accounts. In a site that already exists, it reports what is out of place, updates the site's format and adds translation languages, always on a separate copy that you approve. Only its command starts it: `/dashless:setup`, in an empty folder or in a site's | Ready |
-| `blog` | Creates, edits and reviews posts | Planned |
-| `site` | Creates and changes pages, navigation and visual identity | Planned |
-| `publish` | Shows what will go live, asks for approval and publishes it | Planned |
+| `blog` | Creates, edits and reviews posts, and publishes them after your OK | Planned |
+| `design` | Changes the look, pages and menus | Planned |
 | `seo` | Connects Google Analytics and Google Search Console and checks the site's search files | Planned |
 
 ## How sites work
 
 Content is Markdown in a GitHub repository. Astro turns it into static pages, and GitHub Actions checks the site and publishes it to Cloudflare. A site that fails the check isn't published, and the live one stays up. Every site is a copy of the same [template](shared/template), follows the same [structure](shared/site-format.md) and can have several languages. One command, `npm run check`, finds what is wrong with a site before it's published.
+
+Each site also carries its own [publishing steps](shared/template/docs/publishing.md) and rules, so any skill, from this plugin or another, or Claude without one, is told to show you the change and wait for your OK before publishing it.
 
 ## Protection of main
 

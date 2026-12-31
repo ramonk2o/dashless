@@ -36,42 +36,41 @@ It only reports: fix nothing, even something small, and leave `git status` as it
 3. `git status --short` and, for a site online, `git log --oneline origin/main..HEAD` and `HEAD..origin/main`: work not saved, not published, or not in this folder yet.
 4. For a site online: whether the last publication ended well (`gh run list --branch main --limit 1`) and the public address answers 200.
 
-Tell the person, in plain words, what is out of place, what it causes and how it would be fixed; or, in a sentence, that nothing is. Say which version you checked when it isn't the live one. Then what they can ask for: a fix, which goes the way below, on a branch named after it, or a new language.
+Tell the person, in plain words, what is out of place, what it causes and how it would be fixed; or, in a sentence, that nothing is. Say which version you checked when it isn't the live one. Then what they can ask for: a fix, which goes the way below, on a branch named after it, or a new language. A publication that failed at "Publish to Cloudflare" needs no branch: with their OK, fix it as in `live.md`, step 11, "Follow it".
 
 If the site was never published, offer to put it live. On a yes, write `.dashless/setup.json` with `{ "answers": {}, "done": ["files", "texts"] }` and continue as SKILL.md says (Progress).
 
 ## On a branch
 
-Every change is made on a branch, a separate copy of the work, so the way back is always there. First:
+Every change is made on a branch, a separate copy of the work, so the way back is always there. What an interrupted step left unsaved on this same branch is part of the change: go on from it.
 
-1. **Work not saved** (`git status --short`), except what an interrupted step left on this same branch.
-   - **Online, or never published with a branch other than `main` open:** show the person what it is. They choose: save it on a branch of its own, with a commit, which keeps it out of this change, or stop here. Never discard it, set it aside with `git stash` or let it into this change. Commits that exist only on this computer's `main` (`git log origin/main..main`) get the same choice: `git branch <name> main` keeps them and, once that branch exists, `git switch main` and `git reset --keep origin/main` bring `main` back to the live version.
-   - **Never published, on `main`:** it's part of the site as they have it, so it's saved on `main`. Without a history of its own, `git init -b main` first. Then `git add -A`, read `git status --short` for anything that isn't the site's or holds a password or key, and:
+**Online:** follow the site's `docs/publishing.md`, step 1. If the site lacks that file, use the one in `${CLAUDE_PLUGIN_ROOT}/shared/template/docs/` and offer to bring it back.
+
+**Never published:**
+
+1. **Work not saved** (`git status --short`).
+   - **On `main`:** it's part of the site as they have it, so it's saved on `main`. Without a history of its own, `git init -b main` first. Then `git add -A`, read `git status --short` for anything that isn't the site's or holds a password or key, and:
 
      ```
      git -c user.name=dashless -c user.email=dashless@localhost commit -m "The site before the change"
      ```
 
      Tell the person that it stays on this computer.
-2. **Who signs the commits,** when `git config --local user.email` is empty, because the computer's own setting may hold the person's private email: for a site online, set it as in `live.md`, step 8, "Git in this folder", without `git init`; for one never published, every commit and merge takes the same two `-c`.
-3. **The branch,** remembering which one the person was on: `git switch --no-track -c <branch> origin/main`, or from `main` when the site was never published. If it already exists, continue on it, and once the interrupted step is saved, merge `origin/main`, or `main`, into it. Only when nothing on it is unsaved and `git merge-base --is-ancestor <branch> <origin/main or main>` succeeds is there nothing to continue: switch to `main`, delete it with `git branch -d` and create it again.
+   - **On another branch:** show the person what it is. They choose: save it on a branch of its own, with a commit, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
+2. **Who signs the commits:** when `git config --local user.email` is empty, every commit and merge takes the same two `-c`, because the computer's own setting may hold the person's private email.
+3. **The branch,** remembering which one the person was on: `git switch -c <branch> main`.
+
+**A branch that already exists,** in both: continue on it and, once the interrupted step is saved, merge `origin/main`, or `main` for a site never published, into it. Only when nothing on it is unsaved and `git merge-base --is-ancestor <branch> <origin/main or main>` succeeds is there nothing to continue: switch to `main`, delete it with `git branch -d` and create it again.
 
 ## The approval
 
-1. With `npm run check` passing and everything committed, open the site on the computer (`npm run dev`) and show the person what changed, from `git diff main...HEAD` (`origin/main...HEAD` for a site online): in plain words, and in full for anything in their texts and look.
-2. **Online:** push the branch, open the pull request, a request to bring it into `main`, and wait for its check:
+**Online:** the site's `docs/publishing.md`, from step 3 to "When you finish". If the publication fails at "Publish to Cloudflare", fix it as in `live.md`, step 11, "Follow it".
 
-   ```
-   git push -u origin <branch>
-   gh pr create --base main --head <branch> --title "<what changes>" --body "<the same, in a few sentences>"
-   gh pr checks <branch> --watch
-   ```
+**Never published:**
 
-   The check may take a minute to appear. If it fails, fix it on the branch.
-3. Ask whether to approve, saying that it goes live at once when the site is online. Wait for an explicit OK given after seeing the changes.
-4. **On the OK, online:** `gh pr merge <branch> --merge --delete-branch`, then `git switch main` and `git pull --ff-only`. Follow the publication and run its test as in `live.md`, step 11, "Follow it".
-   **On the OK, never published:** `git switch main`, `git merge --no-ff <branch>` and `git branch -d <branch>`. Say that the site is still only on this computer.
-   **To go back later,** in both: `git revert -m 1 <merge commit>`, on a branch, by this same way.
-5. **On a no:** `main` stays as it was. Close the pull request (`gh pr close <branch>`) and keep the branch: running setup again continues from it. Delete it only if the person asks.
+1. With `npm run check` passing and everything committed, open the site on the computer (`npm run dev`) and show the person what changed, from `git diff main...HEAD`: in plain words, and in full for anything in their texts and look.
+2. Ask whether to approve. Wait for an explicit OK given after seeing the changes.
+3. **On the OK:** `git switch main`, `git merge --no-ff <branch>` and `git branch -d <branch>`. Say that the site is still only on this computer. To go back later, `git revert -m 1 <merge commit>`, on a branch, by this same way.
+4. Last, "When you finish" in the site's `docs/publishing.md`.
 
-Last, `npx astro dev stop` and go back to the branch the person was on, with `npm ci` if `package-lock.json` differs there. If that branch has work waiting, tell them it still lacks this change, and offer to bring `main` into it.
+**On a no,** in both: `main` stays as it was and the branch is kept, so running setup again continues from it. Delete it only if the person asks.
