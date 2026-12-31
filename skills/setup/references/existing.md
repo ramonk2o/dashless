@@ -56,7 +56,7 @@ Every change is made on a branch, a separate copy of the work, so the way back i
      ```
 
      Tell the person that it stays on this computer.
-   - **On another branch:** what an interrupted step left on this change's own branch is part of it: go on from it. For anything else, show the person what it is. They choose: save it on a branch of its own, with a commit, or stop here. Never discard it, set it aside with `git stash` or let it into this change.
+   - **On another branch:** as in the site's `docs/publishing.md`, step 1, item 2, which says what is part of this change and what the person decides. There is no `origin` to compare with.
 2. **Who signs the commits:** when `git config --local user.email` is empty, every commit and merge takes the same two `-c`, because the computer's own setting may hold the person's private email.
 3. **The branch,** remembering which one the person was on: `git switch -c <branch> main`.
 
