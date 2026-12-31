@@ -1,6 +1,6 @@
 # Publishing a change
 
-The way from a request to the live site, for whoever makes the change: a skill, or Claude without one. It's for a site that is online; `CLAUDE.md` says how to tell. Each request gets one branch and one pull request, and each language of a post its own.
+The way from a request to the live site, for whoever makes the change: a skill, or Claude without one. It's for a site that is online; `CLAUDE.md` says how to tell. Each request gets one branch and one pull request, and each language of a post its own, except when a post is taken off the site (step 1).
 
 If `gh`, `node` or `npm` isn't found, it may be installed where this session doesn't look. Start each command with this and, if it still isn't found, the owner runs `/dashless:setup`, which installs what is missing:
 
