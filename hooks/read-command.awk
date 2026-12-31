@@ -1,10 +1,11 @@
-# Reads the hook's input (JSON) and lists, in order, what its shell command does that matters for a push.
+# Reads the hook's input (JSON) and lists, in order, what its shell command does that matters for a push or a merge.
 # It only reads: nothing in the command is run. block-main-push.sh decides what to do with the list.
 #
 # One line per event, fields separated by \037:
 #   switch  folder  git-folder  how  branch          how: new, or the subcommand used
 #   rename  folder  git-folder  old  new             old is empty for the current branch
 #   push    folder  git-folder  push.default  mode  delete  remote  refs (separated by \036)
+#   merge   folder                               gh pr merge, which merges a pull request
 #   end                                              the input was read to the end
 #
 # In a value, \002 stands for a part that can't be known before the command runs, and \003 for the current branch.
@@ -282,6 +283,13 @@ function run(W, count,    i, j, word, name, git_folder, text, dir, old) {
   }
   # The branch of a pull request, which is never main.
   else if (name == "gh" && W[i] == "pr" && W[i + 1] == "checkout") event("switch", DIR, "", "new", "pull-request")
+  else if (name == "gh" && W[i] == "pr" && W[i + 1] == "merge") merge(W, i + 2, count)
+}
+
+# Every form merges, or turns on a merge that happens later, except help and turning that off.
+function merge(W, i, count) {
+  for (; i <= count && W[i] != "--"; i++) if (W[i] ~ /^(-h|--help|--disable-auto)$/) return
+  event("merge", DIR, "")
 }
 
 function assign(W, i, count,    at) {

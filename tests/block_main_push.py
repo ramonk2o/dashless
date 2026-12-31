@@ -58,8 +58,11 @@ def ask(command, folder, raw=None):
         return "pass"
     answer = json.loads(done.stdout)["hookSpecificOutput"]
     assert answer["hookEventName"] == "PreToolUse" and answer["permissionDecisionReason"]
-    if "could not tell which branch" in answer["permissionDecisionReason"]:
+    reason = answer["permissionDecisionReason"]
+    if "could not tell which branch" in reason:
         return "unclear"
+    if answer["permissionDecision"] == "ask" and "merges a pull request" in reason:
+        return "ask first push and merge" if "first version" in reason else "ask merge"
     return answer["permissionDecision"]
 
 
@@ -199,8 +202,6 @@ CASES = [
     ("pass", draft, "git push origin drafts/$NAME"),
     ("pass", draft, "git push origin --delete new-post"),
     ("pass", draft, "git push origin new-post && gh pr create --base main --title 'git push origin main'"),
-    ("pass", draft, "gh pr merge 4 --merge --delete-branch"),
-    ("pass", main, "gh pr merge 4 --merge && git switch main && git pull --ff-only"),
     ("pass", main, "git switch -c new-post && git add -A && git commit -m x && git push -u origin HEAD"),
     ("pass", main, "git checkout -b new-post && git push"),
     ("pass", main, "git branch fix; git switch fix && git push"),
@@ -251,6 +252,50 @@ CASES = [
     ("deny", new, "git push nowhere main"),
     ("deny", unreachable, "git push origin main"),
     ("deny", two, "git push origin main"),
+    # A merge publishes: the person is asked, at every merge, whatever its branch
+    ("ask merge", draft, "gh pr merge 4 --merge --delete-branch"),
+    ("ask merge", main, "gh pr merge 4 --merge && git switch main && git pull --ff-only"),
+    ("ask merge", main, "gh pr merge"),
+    ("ask merge", main, "gh pr merge new-post --squash"),
+    ("ask merge", main, "gh pr merge --auto --rebase 4"),
+    ("ask merge", main, "gh pr merge 4 --admin -d"),
+    ("ask merge", main, "gh pr merge https://github.com/someone/site/pull/4 --merge"),
+    ("ask merge", main, "gh pr merge 4 -- --disable-auto"),
+    ("ask merge", main, "/opt/homebrew/bin/gh pr merge 4"),
+    ("ask merge", main, "GH_REPO=someone/site gh pr merge 4"),
+    ("ask merge", main, "env GH_PROMPT_DISABLED=1 gh pr merge 4"),
+    ("ask merge", main, "gh pr checks 4 --watch && gh pr merge 4 --merge"),
+    ("ask merge", main, "(gh pr merge 4)"),
+    ("ask merge", main, "sh -c 'gh pr merge 4 --merge'"),
+    ("ask merge", main, "eval gh pr merge 4"),
+    ("ask merge", main, "gh pr merge $(gh pr list --json number -q '.[0].number')"),
+    ("ask merge", main + "/inner/..", "gh pr merge 4"),
+    ("ask merge", T, "cd site && gh pr merge 4"),
+    ("ask merge", draft, "git push origin new-post && gh pr create --fill && gh pr merge --merge"),
+    ("ask merge", main, "git push origin v1.0.0 && gh pr merge 4"),
+    ("ask merge", new, "gh pr merge 4"),
+    ("ask first push and merge", new, "git push -u origin main && gh pr merge 4"),
+    # The block wins over the question
+    ("deny", main, "gh pr merge 4 && git push origin main"),
+    ("deny", draft, "git push origin new-post:main; gh pr merge 4"),
+    ("unclear", main, "gh pr merge 4 && git push origin HEAD:$(cat branch.txt)"),
+    ("deny", new, "git push --all && gh pr merge 4"),
+    # Not a merge, or not in a site
+    ("pass", main, "gh pr merge --help"),
+    ("pass", main, "gh pr merge 4 -h"),
+    ("pass", main, "gh pr merge 4 --disable-auto"),
+    ("pass", main, "gh pr view 4 && gh pr checks 4"),
+    ("pass", main, "gh pr create --title 'gh pr merge' --body 'Run gh pr merge after the OK'"),
+    ("pass", main, "echo gh pr merge 4"),
+    ("pass", main, "grep -rn 'gh pr merge' docs"),
+    ("pass", main, "gh issue view 4 # gh pr merge"),
+    ("pass", main, "cat > notes.md <<EOF\ngh pr merge 4\nEOF"),
+    ("pass", main, "git merge origin/main && gh pr view"),
+    ("pass", other, "gh pr merge 4 --merge"),
+    ("pass", T, "gh pr merge 4"),
+    ("pass", main, "cd ../other && gh pr merge 4"),
+    ("pass", main, "cd inner && gh pr merge 4"),
+    ("pass", main + "/inner", "gh pr merge 4"),
 ]
 
 failures = 0
@@ -273,7 +318,7 @@ check("the first push happens once", ask("git push -u origin main", new) == "den
 
 # Input that can't be read: blocked in a site, silent elsewhere.
 for raw in ('{"cwd": "/x", "tool_input": {"command": "git push origin main', "git push",
-            '{"tool_input": {"cmd": "git push"}}'):
+            '{"tool_input": {"cmd": "git push"}}', '{"cwd": "/x", "tool_input": {"command": "gh pr merge 4'):
     check(f"unreadable in a site: {raw}", ask("", main, raw) == "deny")
     check(f"unreadable elsewhere: {raw}", ask("", other, raw) == "pass")
 check("empty input", ask("", main, "") == "pass")

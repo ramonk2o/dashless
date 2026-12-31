@@ -27,12 +27,14 @@ Each site also carries its own [publishing steps](shared/template/docs/publishin
 
 `main` has to reach a new repository once. While the online repository is empty, Claude Code asks you to confirm that push; after it, pushes straight to `main` are blocked.
 
+Merging a pull request publishes too, so before Claude runs `gh pr merge` in a site, Claude Code asks you to confirm, saying in English that this publishes the change. A no leaves the site as it was. It asks at every merge, because merging is the approved way.
+
 Where your GitHub plan allows it, `setup` also turns on GitHub's own protection of `main`. For a private repository that takes a paid plan; without it, `setup` says what stays unprotected.
 
-The plugin's block prevents accidents. It isn't a security barrier, and it can't catch:
-- pushes made outside Claude Code, such as in a terminal window, in another program or on GitHub's website;
-- disguised commands: a push inside a script, a Git shortcut (alias) or another program, or a change made through GitHub's API;
-- a merge you didn't approve: `gh pr merge` is the approved way, so it isn't blocked;
+The plugin's block and its question prevent accidents. They aren't a security barrier, and they can't catch:
+- pushes and merges made outside Claude Code, such as in a terminal window, in another program or on GitHub's website;
+- disguised commands: a push or a merge inside a script, a Git or GitHub CLI shortcut (alias) or another program, or a change made through GitHub's API;
+- a merge you approve by mistake: the question only makes sure you see it;
 - anything, if the plugin is turned off or its check can't run.
 
 ## Install
