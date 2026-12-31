@@ -56,7 +56,7 @@ Every change is made on a branch, a separate copy of the work, so the way back i
      ```
 
      Tell the person that it stays on this computer.
-   - **On another branch:** as in the site's `docs/publishing.md`, step 1, item 2, which says what is part of this change and what the person decides. There is no `origin` to compare with.
+   - **On another branch:** as in the site's `docs/publishing.md`, step 1, item 2, which says what is part of this change and what the person decides. Only `git status --short` applies, since there is no live version.
 2. **Who signs the commits:** when `git config --local user.email` is empty, every commit and merge takes the same two `-c`, because the computer's own setting may hold the person's private email.
 3. **The branch,** remembering which one the person was on: `git switch -c <branch> main`.
 

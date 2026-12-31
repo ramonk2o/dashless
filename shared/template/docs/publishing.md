@@ -54,7 +54,7 @@ If the publication failed, the version from before is still live: say so. `gh ru
 
 ## When you finish
 
-Published or not, `npx astro dev stop` closes the site on the computer. Go back to the branch that was open before, with `npm ci` if `package-lock.json` differs there. If that branch has work waiting, tell the owner that it doesn't have this change yet, and offer to bring `main` into it.
+Published or not, `npx astro dev stop` closes the site on the computer. Go back to the branch that was open before, or to `main` if that was this request's own, with `npm ci` if `package-lock.json` differs there. If that branch has work waiting, tell the owner that it doesn't have this change yet, and offer to bring `main` into it.
 
 ## To undo a published change
 
