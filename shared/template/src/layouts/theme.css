@@ -2,7 +2,8 @@
 
 /*
  * The site's look. Every color, font, space and corner is here and nowhere else, named by its role:
- * what it's for, never how it looks. A name makes classes: --color-accent makes bg-accent and text-accent,
+ * what it's for, never how it looks. Only the colors inside a block of code come from Astro.
+ * A name makes classes: --color-accent makes bg-accent and text-accent,
  * --spacing-stack makes mt-stack and gap-stack, --radius-card makes rounded-card, --text-small makes text-small.
  * No space is called block, flex, grid or table: Tailwind would read its own inline-block as a width.
  */
@@ -69,23 +70,6 @@
   --radius-card: 0.5rem;
   --radius-button: 0.375rem;
   --radius-code: 0.25rem;
-}
-
-/* Colors of the blocks of code in posts and pages. The names are Astro's. */
-:root {
-  --astro-code-background: #24292e;
-  --astro-code-foreground: #e1e4e8;
-  --astro-code-token-comment: #6a737d;
-  --astro-code-token-keyword: #f97583;
-  --astro-code-token-constant: #79b8ff;
-  --astro-code-token-string: #9ecbff;
-  --astro-code-token-string-expression: #9ecbff;
-  --astro-code-token-function: #b392f0;
-  --astro-code-token-parameter: #e1e4e8;
-  --astro-code-token-punctuation: #e1e4e8;
-  --astro-code-token-link: #e1e4e8;
-  --astro-code-token-inserted: #85e89d;
-  --astro-code-token-deleted: #fdaeb7;
 }
 
 @layer base {

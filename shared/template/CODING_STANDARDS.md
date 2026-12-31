@@ -7,6 +7,7 @@
 - **Texts:** posts in `src/content/posts/<post>/<language>.md` and pages in `src/content/pages/<page>/<language>.md`, with their images beside them.
 - **Menus, buttons and other fixed words:** `src/i18n/<language>.json`, in every language. No visible text is written in the code.
 - **Colors, fonts, spacing and corners:** `src/layouts/theme.css`, and nowhere else. Each value is named by its role, and the code uses the name (`bg-accent`, `mt-stack`, `rounded-card`), never Tailwind's own sizes (`mt-4`, `text-sm`, `rounded-lg`) or a measure (`p-[13px]`). The check finds a color or a font out of place, but not a space, a corner or a text size. When no role fits, add one there, with a comment saying what it's for.
+- **The colors inside a block of code:** Astro's own, so they don't follow `theme.css`.
 - **An image's own colors:** in the image's file, such as `public/favicon.svg`. A drawing written in the code takes `currentColor` or a color of `theme.css`.
 - **Fonts:** a font's file is kept in `public/fonts/` and named in `theme.css` with `@font-face`. None comes from another server.
 - **Addresses:** the code takes every address from `src/i18n/index.ts`, never written by hand.

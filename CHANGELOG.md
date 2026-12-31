@@ -10,7 +10,7 @@ applied to how the skills behave.
 
 ### Added
 - The site format, number 1, and the template every site is copied from: a home page, pages and a blog in one or more languages, with a language switch, a neutral look, search and sharing tags, a sitemap and an RSS feed per language.
-- Every site comes with the base of a design system: one file holds every color, font, space and corner, each named by its role, and a button and a card take their look from it, so they're the same on every page. The site's `CODING_STANDARDS.md` lists the components and says when a new one is justified.
+- Every site comes with the base of a design system: one file holds every color, font, space and corner, each named by its role, and a button and a card take their look from it, so they're the same on every page. The site's `CODING_STANDARDS.md` lists the components and says when a new one is justified. Only the colors inside a block of code stay as Astro brings them.
 - The check stops a site with a color written outside that file, or a font that comes from another server, and names the file and the line. It leaves alone the colors of an image and what a text says about colors.
 - One check for every site, `npm run check`: it stops a site with a misplaced folder or post, an unknown language, a missing required field, a broken link, an incomplete sitemap or anything that isn't static, and names the problem.
 - setup: `/dashless:setup`, in an empty folder on a Mac, asks about the site, shows what each piece is for and, after your OK, installs what is missing, creates the site in its languages and opens it on the computer. It can stop at any point and continue later.
