@@ -1,43 +1,114 @@
 @import 'tailwindcss';
 
-/* The site's look: colors, fonts and spacing are changed here and nowhere else. */
+/*
+ * The site's look. Every color, font, space and corner is here and nowhere else, named by its role:
+ * what it's for, never how it looks. A name makes classes: --color-accent makes bg-accent and text-accent,
+ * --spacing-stack makes mt-stack and gap-stack, --radius-card makes rounded-card, --text-small makes text-small.
+ * No space is called block, flex, grid or table: Tailwind would read its own inline-block as a width.
+ */
 @theme {
+  /* Tailwind's own colors are off: only the ones below exist. */
+  --color-*: initial;
+
   --color-background: #ffffff;
-  --color-surface: #f8fafc;
+  --color-surface: #f8fafc; /* what stands out from the background: footer, card */
   --color-text: #1e293b;
-  --color-muted: #526074;
+  --color-muted: #526074; /* dates, notes */
   --color-border: #dbe2ea;
-  --color-accent: #1d4ed8;
+  --color-accent: #1d4ed8; /* links, buttons, focus */
+  --color-accent-hover: #1e40af;
+  --color-on-accent: #ffffff; /* text over the accent */
 
   --font-body: ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-body);
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  --default-font-family: var(--font-body);
+  --default-mono-font-family: var(--font-code);
+  --font-weight-strong: 600; /* titles, site name, buttons */
 
-  --spacing: 0.25rem;
+  --text-title: 1.875rem;
+  --text-title-wide: 2.25rem; /* the same, on wider screens */
+  --text-section: 1.5rem;
+  --text-subsection: 1.25rem;
+  --text-site-name: 1.125rem;
+  --text-site-name--line-height: calc(1.75 / 1.125);
+  --text-small: 0.875rem;
+  --text-small--line-height: calc(1.25 / 0.875);
+  --text-code: 0.9em; /* code in the middle of a sentence */
+  --leading-body: 1.625;
+  --leading-heading: 1.25;
+
+  --spacing: 0.25rem; /* Tailwind's own step. The code uses the names below, never a number such as mt-4. */
+  --spacing-gutter: 1rem; /* between the content and the edge of the screen */
+  --spacing-header: 1rem; /* above and below, inside the header */
+  --spacing-footer: 1.5rem; /* the same, inside the footer */
+  --spacing-page: 2.5rem; /* above and below the page's content */
+  --spacing-section: 3.5rem; /* before a section */
+  --spacing-group: 2rem; /* before what closes or opens a part: cover image, post text, button */
+  --spacing-stack: 1.5rem; /* after a title, between cards */
+  --spacing-note: 0.75rem; /* between a title and its date */
+  --spacing-paragraph: 1.25rem;
+  --spacing-heading: 2.5rem; /* before a title inside a text */
+  --spacing-indent: 1.5rem; /* lists */
+  --spacing-inset: 1rem; /* inside quotes and blocks of code */
+  --spacing-code: 0.25rem; /* beside code in the middle of a sentence */
+  --spacing-cell-x: 0.75rem;
+  --spacing-cell-y: 0.5rem;
+  --spacing-card: 1.5rem; /* inside a card */
+  --spacing-button-x: 1.25rem;
+  --spacing-button-y: 0.5rem;
+  --spacing-bar-x: 1.5rem; /* between the parts of the header or footer */
+  --spacing-bar-y: 0.75rem; /* the same, when they take more than one line */
+  --spacing-menu-x: 1.25rem;
+  --spacing-menu-y: 0.5rem;
+  --spacing-language: 0.75rem;
+
   --container-content: 44rem;
+
   --radius-image: 0.5rem;
+  --radius-card: 0.5rem;
+  --radius-button: 0.375rem;
+  --radius-code: 0.25rem;
+}
+
+/* Colors of the blocks of code in posts and pages. The names are Astro's. */
+:root {
+  --astro-code-background: #24292e;
+  --astro-code-foreground: #e1e4e8;
+  --astro-code-token-comment: #6a737d;
+  --astro-code-token-keyword: #f97583;
+  --astro-code-token-constant: #79b8ff;
+  --astro-code-token-string: #9ecbff;
+  --astro-code-token-string-expression: #9ecbff;
+  --astro-code-token-function: #b392f0;
+  --astro-code-token-parameter: #e1e4e8;
+  --astro-code-token-punctuation: #e1e4e8;
+  --astro-code-token-link: #e1e4e8;
+  --astro-code-token-inserted: #85e89d;
+  --astro-code-token-deleted: #fdaeb7;
 }
 
 @layer base {
   body {
-    @apply bg-background font-body text-text leading-relaxed;
+    @apply bg-background font-body text-text leading-body;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-heading leading-tight font-semibold text-balance;
+    @apply font-heading leading-heading font-strong text-balance;
   }
 
   h1 {
-    @apply text-3xl sm:text-4xl;
+    @apply text-title sm:text-title-wide;
   }
 
   h2 {
-    @apply text-2xl;
+    @apply text-section;
   }
 
   h3 {
-    @apply text-xl;
+    @apply text-subsection;
   }
 
   a {
@@ -60,23 +131,23 @@
   }
 
   .prose > * + * {
-    @apply mt-5;
+    @apply mt-paragraph;
   }
 
   .prose > * + :is(h2, h3) {
-    @apply mt-10;
+    @apply mt-heading;
   }
 
   .prose ul {
-    @apply list-disc pl-6;
+    @apply list-disc pl-indent;
   }
 
   .prose ol {
-    @apply list-decimal pl-6;
+    @apply list-decimal pl-indent;
   }
 
   .prose blockquote {
-    @apply border-l-4 border-border pl-4 text-muted;
+    @apply border-l-4 border-border pl-inset text-muted;
   }
 
   .prose img {
@@ -84,11 +155,11 @@
   }
 
   .prose :not(pre) > code {
-    @apply rounded bg-surface px-1 text-[0.9em];
+    @apply rounded-code bg-surface px-code text-code;
   }
 
   .prose pre {
-    @apply overflow-x-auto rounded-image p-4 text-sm;
+    @apply overflow-x-auto rounded-image p-inset text-small;
   }
 
   .prose table {
@@ -96,7 +167,7 @@
   }
 
   .prose :is(th, td) {
-    @apply border border-border px-3 py-2 text-left;
+    @apply border border-border px-cell-x py-cell-y text-left;
   }
 
   .prose hr {

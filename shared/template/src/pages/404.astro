@@ -1,4 +1,5 @@
 ---
+import Button from '../components/Button.astro';
 import { address, mainLanguage, textsOf } from '../i18n';
 import Base from '../layouts/Base.astro';
 
@@ -7,6 +8,6 @@ const { text } = await textsOf(mainLanguage);
 
 <Base language={mainLanguage} title={text.notFoundTitle} description={text.notFoundText} translations={{}}>
   <h1>{text.notFoundTitle}</h1>
-  <p class="mt-6">{text.notFoundText}</p>
-  <p class="mt-6"><a href={address(mainLanguage)}>{text.backToHome}</a></p>
+  <p class="mt-stack">{text.notFoundText}</p>
+  <p class="mt-stack"><Button href={address(mainLanguage)}>{text.backToHome}</Button></p>
 </Base>

@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Card from './Card.astro';
 import { entryAddress, formatDate, textsOf } from '../i18n';
 
 interface Props {
@@ -15,19 +16,19 @@ const { text } = await textsOf(language);
 
 {
   posts.length === 0 ? (
-    <p class="mt-6 text-muted">{text.noPosts}</p>
+    <p class="mt-stack text-muted">{text.noPosts}</p>
   ) : (
-    <ul class="mt-6 space-y-8">
+    <ul class="mt-stack space-y-stack">
       {posts.map((post) => (
-        <li>
-          <Heading class="text-xl">
+        <Card as="li">
+          <Heading class="text-subsection">
             <a href={entryAddress(post)}>{post.data.title}</a>
           </Heading>
-          <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-sm text-muted">
+          <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-small text-muted">
             {formatDate(post.data.date, language)}
           </time>
           <p>{post.data.description}</p>
-        </li>
+        </Card>
       ))}
     </ul>
   )

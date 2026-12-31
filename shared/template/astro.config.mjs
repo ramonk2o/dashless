@@ -10,5 +10,7 @@ export default defineConfig({
   integrations: [sitemap()],
   // Images are resized for each screen.
   image: { layout: 'constrained' },
+  // The colors of blocks of code come from theme.css.
+  markdown: { shikiConfig: { theme: 'css-variables' } },
   vite: { plugins: [tailwindcss()] },
 });

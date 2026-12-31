@@ -14,10 +14,10 @@ const current = translations[language];
 ---
 
 <header class="border-b border-border">
-  <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-6 gap-y-3 px-4 py-4">
-    <a href={address(language)} class="mr-auto font-heading text-lg font-semibold text-text no-underline">{site.name}</a>
+  <div class="mx-auto flex max-w-content flex-wrap items-center gap-x-bar-x gap-y-bar-y px-gutter py-header">
+    <a href={address(language)} class="mr-auto font-heading text-site-name font-strong text-text no-underline">{site.name}</a>
     <nav aria-label={text.mainMenu}>
-      <ul class="flex flex-wrap gap-x-5 gap-y-2">
+      <ul class="flex flex-wrap gap-x-menu-x gap-y-menu-y">
         {
           menu.map(({ label, href }) => (
             <li>

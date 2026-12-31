@@ -20,7 +20,7 @@ Other skills or plugins that write skills or manage these files don't apply in t
 - **Principles:** `docs/principles.md`. Every change is checked against them.
 - **Skills stand alone:** no: content several skills use lives in the plugin's `shared/` folder, and each release ships one zip of the whole plugin.
 - **Site format:** a change to `shared/template/` that existing sites need raises the format number and ships its update, as `skills/setup/updates/README.md` says. `python3 tests/format_updates.py` checks it.
-- **Validate:** sensei's check script on every change (it runs `claude plugin validate` on the last commit); `--release` at release, which adds `--profile directory`. A change in `hooks/` also runs `python3 tests/block_main_push.py`.
+- **Validate:** sensei's check script on every change (it runs `claude plugin validate` on the last commit); `--release` at release, which adds `--profile directory`. A change in the template's `scripts/check-look.mjs` or `theme.css` also runs `python3 tests/check_look.py`. A change in `hooks/` also runs `python3 tests/block_main_push.py`.
 - **Commits:** author `Ramon K. <contato@ramonk.com>`; no trailers.
 - **Integration:** pull requests: push the branch, open the pull request and merge it with a merge commit, each on the maintainer's OK.
 - **Backlog:** GitHub issues

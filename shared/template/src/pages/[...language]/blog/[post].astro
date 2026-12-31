@@ -48,12 +48,12 @@ const structuredData = {
 >
   <article>
     <h1>{title}</h1>
-    <p class="mt-3 text-sm text-muted">
+    <p class="mt-note text-small text-muted">
       <time datetime={day(date)}>{formatDate(date, language)}</time>
       {updated && <> · {text.updatedOn} <time datetime={day(updated)}>{formatDate(updated, language)}</time></>}
     </p>
-    {image && <Image src={image} alt={imageAlt} width={1408} loading="eager" class="mt-8 rounded-image" />}
-    <div class="prose mt-8">
+    {image && <Image src={image} alt={imageAlt} width={1408} loading="eager" class="mt-group rounded-image" />}
+    <div class="prose mt-group">
       <Content />
     </div>
   </article>

@@ -1,0 +1,15 @@
+---
+// A box that sets one thing apart, such as an item of a list. The content brings its own title and links.
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  /** The element that fits the place: `li` in a list, `article` for something complete on its own. */
+  as?: 'article' | 'div' | 'li' | 'section';
+}
+
+const { as: Element = 'div', class: place, ...attributes } = Astro.props;
+---
+
+<Element {...attributes} class:list={['rounded-card border border-border bg-surface p-card', place]}>
+  <slot />
+</Element>

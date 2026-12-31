@@ -21,11 +21,11 @@ const options = await Promise.all(
 {
   options.length > 1 && (
     <nav aria-label={text.chooseLanguage}>
-      <ul class="flex flex-wrap gap-x-3 gap-y-2 text-sm">
+      <ul class="flex flex-wrap gap-x-language gap-y-menu-y text-small">
         {options.map(({ code, name, href }) => (
           <li>
             {code === language ? (
-              <span lang={code} aria-current="true" class="font-semibold">{name}</span>
+              <span lang={code} aria-current="true" class="font-strong">{name}</span>
             ) : (
               <a href={href} lang={code} hreflang={code}>{name}</a>
             )}

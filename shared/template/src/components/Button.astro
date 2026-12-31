@@ -1,0 +1,22 @@
+---
+// The site's button. With `href` it's a link, for going to an address; without it, a button, for an action on the page.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = (HTMLAttributes<'a'> & { href: string | URL }) | (HTMLAttributes<'button'> & { href?: never });
+
+const { class: place, ...attributes } = Astro.props;
+const look =
+  'inline-block cursor-pointer rounded-button border border-transparent bg-accent px-button-x py-button-y text-center font-strong text-on-accent no-underline hover:bg-accent-hover';
+---
+
+{
+  attributes.href === undefined ? (
+    <button {...{ type: 'button', ...attributes }} class:list={[look, place]}>
+      <slot />
+    </button>
+  ) : (
+    <a {...attributes} class:list={[look, place]}>
+      <slot />
+    </a>
+  )
+}

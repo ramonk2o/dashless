@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
+import Button from '../../components/Button.astro';
 import PostList from '../../components/PostList.astro';
 import { address, everyLanguage, languageRoutes, postsIn, textsOf } from '../../i18n';
 import Base from '../../layouts/Base.astro';
@@ -16,12 +17,12 @@ const posts = await postsIn(language);
 
 <Base language={language} title={home.data.title} fullTitle description={home.data.description} translations={everyLanguage()}>
   <h1>{home.data.title}</h1>
-  <div class="prose mt-6">
+  <div class="prose mt-stack">
     <Content />
   </div>
-  <section class="mt-14" aria-labelledby="latest-posts">
+  <section class="mt-section" aria-labelledby="latest-posts">
     <h2 id="latest-posts">{text.latestPosts}</h2>
     <PostList language={language} posts={posts.slice(0, 5)} heading="h3" />
-    {posts.length > 5 && <p class="mt-8"><a href={address(language, 'blog/')}>{text.allPosts}</a></p>}
+    {posts.length > 5 && <p class="mt-group"><Button href={address(language, 'blog/')}>{text.allPosts}</Button></p>}
   </section>
 </Base>
