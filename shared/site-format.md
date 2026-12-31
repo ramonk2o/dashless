@@ -13,7 +13,7 @@ Every dashless site has the structure below. `shared/template/` is a complete, n
 | `src/i18n/<language>.json` | The site's name and description, the menu, the buttons and the blog's title in that language |
 | `src/i18n/index.ts` | Languages, addresses and links between translations. Every address in the code comes from it |
 | `src/components/` | Pieces of page: button, card, header, footer, language switch, post list. `CODING_STANDARDS.md` lists what each is for |
-| `src/layouts/` | `Base.astro`, the frame of every page and its search and sharing tags; `theme.css`, the only place for colors, fonts, spacing and corners, each named by its role |
+| `src/layouts/` | `Base.astro`, the frame of every page and its search and sharing tags; `theme.css`, the only place for colors, fonts, spacing and corners, each named by its role. Only the colors inside a block of code come from Astro |
 | `src/pages/` | The site's addresses. `[...language]/` serves every language with the same files |
 | `src/content.config.ts` | The fields of posts, pages and `src/i18n/` files |
 | `public/` | Files published as they are. `_redirects` leads old addresses to new ones, one per line: `/old/ /new/ 301` |
